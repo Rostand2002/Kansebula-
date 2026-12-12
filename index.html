@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Communauté de Kansebula</title>
+<style>
+  :root{--bleu:#143a66;--or:#c9962c;--fond:#f4f1ea;--carte:#fff;--texte:#1d2430;--gris:#6b7280;--rouge:#a8322d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);font-size:16px}
+  header{background:var(--bleu);color:#fff;padding:16px;display:flex;gap:14px;align-items:center;border-bottom:4px solid var(--or)}
+  #cadre{width:88px;height:108px;flex:none;border:3px solid var(--or);border-radius:8px;overflow:hidden;background:#fff;color:var(--bleu);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;cursor:pointer;padding:0}
+  #cadre img{width:100%;height:100%;object-fit:cover}
+  #titre{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.5);color:#fff;font:700 20px Georgia,serif;resize:none;line-height:1.3}
+  nav{display:flex;flex-wrap:wrap;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);z-index:2}
+  nav button{flex:1 1 auto;border:0;background:none;padding:11px 6px;font-size:13px;font-weight:600;color:var(--gris);border-bottom:3px solid transparent}
+  nav button.actif{color:var(--bleu);border-bottom-color:var(--or)}
+  main{max-width:720px;margin:0 auto;padding:14px}
+  section{display:none} section.actif{display:block}
+  .carte{background:var(--carte);border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  h2{margin:0 0 10px;font-size:17px;color:var(--bleu)}
+  label{display:block;font-size:13px;color:var(--gris);margin:8px 0 3px}
+  input,select,main textarea{font-family:inherit;width:100%;padding:10px;border:1px solid #cbd0d8;border-radius:8px;font-size:16px;background:#fff;color:var(--texte)}
+  .btn{border:0;border-radius:8px;padding:10px 14px;font-size:15px;font-weight:600;background:var(--bleu);color:#fff;cursor:pointer}
+  .btn.clair{background:#e6e9ef;color:var(--bleu)}
+  .btn.danger{background:#f8e3e2;color:var(--rouge)}
+  .btn.petit{padding:6px 10px;font-size:13px}
+  .rang{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .ligne{display:flex;gap:10px;align-items:center;border-top:1px solid #eceef2;padding:10px 0}
+  .ligne .info{flex:1;min-width:0;overflow-wrap:anywhere}
+  .info small{display:block;color:var(--gris)}
+  .puce{display:inline-flex;align-items:center;gap:6px;background:#eef2f8;border-radius:20px;padding:5px 6px 5px 12px;margin:3px;font-size:14px}
+  .puce button{border:0;background:#d5dce8;border-radius:50%;width:24px;height:24px;color:var(--rouge);font-weight:700}
+  .vide{color:var(--gris);font-style:italic;margin:8px 0}
+  #message{position:fixed;bottom:16px;left:16px;right:16px;max-width:500px;margin:auto;background:#1d2430;color:#fff;padding:12px;border-radius:8px;text-align:center;display:none;z-index:5}
+  .tache{border-top:1px solid #eceef2;padding:8px 0} .tache b{display:block;font-size:13px;color:var(--gris);margin-bottom:3px}
+  .printonly{display:none}
+  #entete{flex:1;min-width:0}
+  #entete textarea{width:100%;display:block}
+  #soustitre{background:transparent;border:0;color:#f3deb0;font:italic 14px Georgia,serif;resize:none;margin-top:6px}
+  h3{margin:14px 0 0;font-size:15px;color:var(--or)}
+  table{width:100%;border-collapse:collapse} th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid #eceef2} th{font-size:13px;color:var(--gris)} td:first-child{white-space:nowrap;font-weight:600;width:1%}
+  .coche{display:flex;gap:8px;align-items:center} .coche input{width:auto}
+  #apercu{position:fixed;inset:0;background:rgba(10,20,35,.94);z-index:10;overflow:auto;padding:14px;text-align:center}
+  #apercu[hidden]{display:none}
+  #apercu img{max-width:100%;border-radius:6px;background:#fff}
+  #apercu .rang{justify-content:center;margin-bottom:18px}
+  .avatar{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--or);background:#e8edf5;color:var(--bleu);font:700 15px system-ui,sans-serif;padding:0;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .avatar:not(.avecPhoto){border:2px dashed #b8c0cf;color:#8a94a6}
+  body.lecture .avatar:not(.avecPhoto){pointer-events:none;border-style:solid}
+  #visionneuse{position:fixed;inset:0;background:rgba(10,20,35,.94);z-index:11;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center}
+  #visionneuse[hidden]{display:none}
+  #visionneuse img{max-width:100%;max-height:68vh;border-radius:10px;background:#fff}
+  #visionneuse p{margin:0;font-size:18px;font-weight:600}
+  #visionneuse .rang{justify-content:center;margin:0}
+  a.btn{text-decoration:none;display:inline-block}
+  .texte{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+  .rang select{flex:1;width:auto}
+  body.lecture .limite{display:none}
+  .puce.absent{background:#f8e3e2;color:var(--rouge)}
+  details.carte summary{cursor:pointer;font-size:17px;color:var(--bleu)}
+  #barreClasser{position:fixed;left:8px;right:8px;bottom:8px;max-width:704px;margin:auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.35);border-radius:10px;padding:10px;z-index:4}
+  #barreClasser[hidden]{display:none}
+  .caseClasser{width:26px!important;height:26px;flex:none}
+  body.lecture :is(#formFormateur,#formConfrere,#formSecteur,#formActivite,#formHoraire,#formInfo,.edit,.prive,#reprendre,#listeConfreres .ligne>.noprint,#listeFormateurs .ligne>.noprint,#listeSecteurs select,#listeSecteurs .rang,.puce button,#listeCommissions select,#listeCommissions>p,#tachesPeriode select,#tableAgenda button,.coche,#reglageCycle,#avisCycle,[data-onglet=rappels],[data-onglet=sauvegarde]){display:none!important}
+  body.lecture #tachesPeriode .printonly{display:block}
+  body.lecture #cadre{pointer-events:none}
+  body.lecture #titre{border:0}
+  @media print{
+    #soustitre{color:#000}
+    .printonly{display:block}
+    nav,.noprint,#message{display:none!important}
+    header{background:#fff;color:#000} #titre{color:#000;border:0}
+    body{background:#fff} .carte{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button id="cadre" title="Choisir la photo">Toucher pour mettre la photo de Don Bosco</button>
+  <input type="file" id="fichierPhoto" accept="image/*" hidden="">
+  <div id="entete">
+    <textarea id="titre" rows="2" maxlength="100" aria-label="Titre de la communauté"></textarea>
+    <textarea id="soustitre" rows="2" maxlength="120" aria-label="Sous-titre"></textarea>
+  </div>
+</header>
+
+<nav>
+  <button data-onglet="infos" class="actif">Informations</button>
+  <button data-onglet="horaire">Horaire</button>
+  <button data-onglet="confreres">Confrères</button>
+  <button data-onglet="travail">Travail manuel</button>
+  <button data-onglet="liturgie">Liturgie</button>
+  <button data-onglet="commissions">Commissions</button>
+  <button data-onglet="agenda">Agenda</button>
+  <button data-onglet="rappels">Rappels</button>
+  <button data-onglet="sauvegarde">Réglages</button>
+</nav>
+
+<main>
+  <section id="infos" class="actif">
+    <form id="formInfo" class="carte noprint">
+      <h2>Nouveau communiqué</h2>
+      <label for="iTitre">Objet</label>
+      <input id="iTitre" required="" placeholder="Ex. : Réunion de communauté" autocomplete="off">
+      <label for="iTexte">Message</label>
+      <textarea id="iTexte" rows="5" required=""></textarea>
+      <div class="rang"><button class="btn">Publier le communiqué</button></div>
+    </form>
+    <div id="listeInfos"></div>
+  </section>
+
+  <section id="horaire">
+    <div class="carte">
+      <h2 id="titreHoraire">Horaire</h2>
+      <select id="jourHoraire" class="noprint" aria-label="Jour de la semaine">
+        <option value="1">Lundi</option><option value="2">Mardi</option><option value="3">Mercredi</option><option value="4">Jeudi</option><option value="5">Vendredi</option><option value="6">Samedi</option><option value="0">Dimanche</option>
+      </select>
+      <div id="tableHoraire"></div>
+      <div class="rang noprint">
+        <button class="btn" id="imgJour">🖼 Image du jour</button>
+        <button class="btn clair" id="imgSemaine">🖼 Image de la semaine</button>
+      </div>
+    </div>
+    <form id="formHoraire" class="carte noprint">
+      <h2 id="titreFormHoraire">Ajouter à l'horaire</h2>
+      <label for="hDebut">De</label>
+      <input id="hDebut" type="time" required="">
+      <label for="hFin">À (facultatif)</label>
+      <input id="hFin" type="time">
+      <label for="hTexte">Activité</label>
+      <input id="hTexte" required="" placeholder="Ex. : Laudes et méditation" autocomplete="off">
+      <div class="rang">
+        <button class="btn" id="hValider">Ajouter</button>
+        <button class="btn clair" type="button" id="hAnnuler" hidden="">Annuler</button>
+      </div>
+      <label for="copierVers">Copier l'horaire de ce jour vers</label>
+      <select id="copierVers">
+        <option value="">Choisir…</option><option value="tous">Tous les autres jours</option><option value="semaine">Du lundi au samedi</option>
+        <option value="1">Lundi</option><option value="2">Mardi</option><option value="3">Mercredi</option><option value="4">Jeudi</option><option value="5">Vendredi</option><option value="6">Samedi</option><option value="0">Dimanche</option>
+      </select>
+    </form>
+  </section>
+
+  <section id="confreres">
+    <form id="formFormateur" class="carte noprint">
+      <h2 id="titreFormateur">Ajouter un confrère formateur</h2>
+      <label for="fNom">Nom (ex. : Père …)</label>
+      <input id="fNom" required="" autocomplete="off">
+      <label for="fStatut">Statut</label>
+      <input id="fStatut" required="" list="statuts" placeholder="Ex. : Directeur de la communauté" autocomplete="off">
+      <datalist id="statuts"><option value="Directeur de la communauté"></option><option value="Vicaire"></option><option value="Économe"></option><option value="Préfet des études"></option><option value="Catéchiste"></option></datalist>
+      <label>Anniversaire (jour et mois)</label>
+      <div class="rang"><select id="fJour" aria-label="Jour"></select><select id="fMois" aria-label="Mois"></select></div>
+      <label for="fTel">Numéro WhatsApp</label>
+      <input id="fTel" type="tel" autocomplete="off">
+      <div class="rang">
+        <button class="btn" id="fValider">Ajouter</button>
+        <button class="btn clair" type="button" id="fAnnuler" hidden="">Annuler</button>
+      </div>
+    </form>
+    <div class="carte">
+      <h2>Confrères formateurs (<span id="compteurF">0</span><span class="limite"> / 10</span>)</h2>
+      <div id="listeFormateurs"></div>
+    </div>
+    <details class="carte noprint edit" id="blocImport">
+      <summary><strong>Importer une liste (confrères ou formateurs)</strong></summary>
+      <p>Collez votre liste (copiée depuis Word ou Excel) : un confrère par ligne, avec le nom, l'anniversaire (jour/mois) et le parrain, séparés par une tabulation ou par « ; ».</p>
+      <textarea id="texteImport" rows="6" placeholder="Jean Exemple ; 10/12 ; Pierre Exemple"></textarea>
+      <div class="rang">
+        <button class="btn" type="button" id="btnImporter">Ajouter à la liste</button>
+        <button class="btn clair" type="button" id="btnFichierListe">Choisir un fichier</button>
+        <input type="file" id="fichierListe" accept=".json,.txt,.csv,application/json,text/plain" hidden="">
+      </div>
+    </details>
+    <form id="formConfrere" class="carte noprint">
+      <h2 id="titreForm">Ajouter un confrère en formation</h2>
+      <label for="nom">Nom du confrère</label>
+      <input id="nom" required="" autocomplete="off">
+      <label for="promo">Promotion</label>
+      <select id="promo" required=""><option value="">Choisir…</option><option>Bac 3</option><option>Bac 2</option><option>Bac 1</option></select>
+      <label>Anniversaire (jour et mois)</label>
+      <div class="rang"><select id="nJour" aria-label="Jour"></select><select id="nMois" aria-label="Mois"></select></div>
+      <label for="parrain">Nom du parrain</label>
+      <input id="parrain" autocomplete="off">
+      <label for="tel">Numéro WhatsApp</label>
+      <input id="tel" type="tel" placeholder="Ex. : 0991234567 ou +243991234567" autocomplete="off">
+      <div class="rang">
+        <button class="btn" id="btnValider">Ajouter</button>
+        <button class="btn clair" type="button" id="btnAnnuler" hidden="">Annuler</button>
+      </div>
+    </form>
+    <div class="carte">
+      <h2>Confrères en formation (<span id="compteur">0</span><span class="limite"> / 150</span>)</h2>
+      <div class="rang noprint edit"><button type="button" class="btn clair petit" id="btnClasser">☑ Classer par promotion</button></div>
+      <input id="recherche" class="noprint" placeholder="Rechercher un nom ou un parrain">
+      <div id="listeConfreres"></div>
+    </div>
+    <button class="btn noprint" id="imgConfreres">🖼 Image des confrères</button>
+  </section>
+
+  <section id="travail">
+    <div class="carte">
+      <h2>Travail manuel du <span id="jourTexte"></span></h2>
+      <div class="noprint">
+        <input type="date" id="dateTravail" aria-label="Date du travail manuel">
+        <div class="rang">
+          <button class="btn clair petit" id="precedent">◀ Précédent</button>
+          <button class="btn clair petit" id="suivant">Suivant ▶</button>
+          <button class="btn clair petit" id="reprendre">Reprendre la dernière liste</button>
+        </div>
+      </div>
+    </div>
+    <div class="carte" id="carteAbsents">
+      <h2>Absents ce jour</h2>
+      <div id="listeAbsents"></div>
+      <select id="choixAbsent" class="noprint edit" aria-label="Marquer un absent"></select>
+    </div>
+    <form id="formSecteur" class="carte noprint">
+      <h2>Ajouter un secteur</h2>
+      <input id="nomSecteur" required="" placeholder="Ex. : Jardin, Chapelle, Cour" autocomplete="off">
+      <div class="rang"><button class="btn">Ajouter le secteur</button></div>
+    </form>
+    <div id="listeSecteurs"></div>
+    <div class="rang noprint">
+      <button class="btn" id="imgTravail">🖼 Image</button>
+      <button class="btn clair" id="copier">Copier la liste</button>
+      <button class="btn clair" id="imprimer">Imprimer</button>
+    </div>
+  </section>
+
+  <section id="liturgie">
+    <div class="carte">
+      <h2>Animation liturgique</h2>
+      <div class="noprint" id="reglageCycle">
+        <label for="debutCycle">Premier jour du cycle</label>
+        <input type="date" id="debutCycle">
+        <label for="ordreCycle">Ordre des confrères dans le cycle</label>
+        <select id="ordreCycle">
+          <option value="alpha">Ordre alphabétique</option>
+          <option value="promo">Par promotion (Bac 3, Bac 2, Bac 1)</option>
+          <option value="hasard">Au hasard</option>
+        </select>
+        <div class="rang">
+          <button class="btn" id="creerCycle" type="button">Créer le cycle</button>
+          <button class="btn danger" id="supprimerCycle" type="button" hidden="">Supprimer le cycle</button>
+        </div>
+      </div>
+      <p id="avisCycle" class="vide noprint"></p>
+    </div>
+    <div class="carte noprint edit" id="gestionTaches">
+      <h2>Tâches liturgiques</h2>
+      <p>Chaque tâche a un nombre de personnes. Le cycle donne à chaque groupe une personne par place. <span id="totalTaches"></span></p>
+      <div id="listeTaches"></div>
+      <label for="tNom">Nouvelle tâche</label>
+      <input id="tNom" placeholder="Ex. : Servant de messe, Encensoir" autocomplete="off">
+      <label for="tNombre">Nombre de personnes</label>
+      <input id="tNombre" type="number" min="1" max="12" value="1" inputmode="numeric">
+      <div class="rang">
+        <button class="btn" id="ajouterTache" type="button">Ajouter la tâche</button>
+        <button class="btn clair" id="tachesDefaut" type="button">Rétablir les tâches de départ</button>
+      </div>
+    </div>
+    <div id="zoneCycle">
+      <div class="carte">
+        <h2 id="titrePeriode"></h2>
+        <p class="vide noprint edit">Besoin de plus de monde ce jour-là (par exemple 4 acolytes) ? Touchez « ＋ Place » à côté de la tâche, ou ajoutez une autre tâche plus bas. Cela ne change que ce groupe.</p>
+        <div id="tachesPeriode"></div>
+        <div class="noprint edit" id="ajoutExtra">
+          <h3>Ajouter une tâche pour ce groupe seulement</h3>
+          <label for="extraNom">Tâche</label>
+          <input id="extraNom" list="nomsTaches" placeholder="Ex. : Acolyte, Chants, Encensoir" autocomplete="off">
+          <datalist id="nomsTaches"></datalist>
+          <label for="extraConf">Confrère</label>
+          <select id="extraConf"></select>
+          <div class="rang"><button class="btn" id="extraAjouter" type="button">Ajouter</button></div>
+        </div>
+        <div class="rang noprint"><button class="btn" id="imgPeriode">🖼 Image de ce groupe</button></div>
+        <div class="rang noprint">
+          <button class="btn clair petit" id="periodeAvant">◀ Précédent</button>
+          <button class="btn clair petit" id="periodeAujourdhui">Aujourd'hui</button>
+          <button class="btn clair petit" id="periodeApres">Suivant ▶</button>
+        </div>
+      </div>
+      <div class="carte">
+        <h2>Liste des groupes du cycle</h2>
+        <div id="listeGroupes"></div>
+        <div class="rang noprint">
+          <button class="btn" id="imgCycle">🖼 Image du cycle</button>
+          <button class="btn clair" id="copierCycle">Copier le cycle</button>
+          <button class="btn clair" id="imprimerCycle">Imprimer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="commissions">
+    <div id="listeCommissions"></div>
+    <button class="btn noprint" id="imgCommissions">🖼 Image des commissions</button>
+  </section>
+
+  <section id="agenda">
+    <form id="formActivite" class="carte noprint">
+      <h2>Ajouter une activité</h2>
+      <label for="aDate">Date</label>
+      <input id="aDate" type="date" required="">
+      <label for="aTexte">Activité</label>
+      <input id="aTexte" required="" placeholder="Ex. : Récollection mensuelle" autocomplete="off">
+      <div class="rang"><button class="btn">Ajouter à l'agenda</button></div>
+    </form>
+    <div class="carte">
+      <h2 id="titreAgenda">Agenda du mois</h2>
+      <div class="noprint">
+        <label for="mois">Mois</label>
+        <input type="month" id="mois">
+      </div>
+      <div id="tableAgenda"></div>
+      <div class="rang noprint"><button class="btn" id="imgAgenda">🖼 Image de l'agenda</button></div>
+    </div>
+  </section>
+
+  <section id="rappels">
+    <div class="carte">
+      <h2>Rappels WhatsApp</h2>
+      <label for="dateRappel">Jour des tâches (par défaut : demain)</label>
+      <input type="date" id="dateRappel">
+      <p>Touchez « Envoyer » : WhatsApp s'ouvre avec le message déjà écrit. Il reste à l'expédier.</p>
+      <div id="listeRappels"></div>
+      <div class="rang"><button class="btn clair" id="imgRappels">🖼 Image des tâches du jour</button></div>
+    </div>
+  </section>
+
+  <section id="sauvegarde">
+    <div class="carte">
+      <h2>Code administrateur</h2>
+      <p>Avec un code, le logiciel s'ouvre en lecture seule.</p>
+      <input id="nouveauCode" type="password" placeholder="Nouveau code (4 caractères au moins)" autocomplete="new-password">
+      <div class="rang"><button class="btn" id="enregistrerCode">Enregistrer le code</button></div>
+    </div>
+    <div class="carte">
+      <h2>Groupe WhatsApp des confrères</h2>
+      <p>WhatsApp ne permet pas à un site d'écrire tout seul dans un groupe : c'est une règle de WhatsApp. Mais en enregistrant le lien de votre groupe, un seul bouton copie le message puis ouvre le groupe. Il reste à coller (appui long) et à envoyer.</p>
+      <label for="groupeLien">Lien d'invitation du groupe</label>
+      <input id="groupeLien" type="url" placeholder="https://chat.whatsapp.com/…">
+      <p class="vide">Dans WhatsApp : ouvrir le groupe, toucher son nom, puis « Inviter via un lien », puis « Copier le lien ». Si cette option n'apparaît pas, demandez le lien à un administrateur du groupe. Ce lien reste dans ce logiciel : il n'est pas mis dans le site publié.</p>
+      <div class="rang"><button class="btn clair" id="testerGroupe" type="button">Ouvrir le groupe</button></div>
+    </div>
+    <div class="carte">
+      <h2>Site pour le groupe</h2>
+      <p>Crée une copie en lecture seule, sans les numéros de téléphone. C'est ce fichier qu'on met en ligne.</p>
+      <label for="adresseSite">Adresse du site (après la première mise en ligne)</label>
+      <input id="adresseSite" type="url" placeholder="https://…">
+      <label class="coche" for="photosSite"><input type="checkbox" id="photosSite"> Mettre aussi les photos des confrères dans le site</label>
+      <p class="vide">Par défaut, les photos ne sont pas dans le site : toute personne qui a l'adresse pourrait les voir.</p>
+      <div class="rang">
+        <button class="btn" id="creerSite">Créer le fichier du site (index.html)</button>
+        <button class="btn clair" id="partagerSite">Envoyer l'adresse au groupe</button>
+      </div>
+    </div>
+    <div class="carte">
+      <h2>Publier le site en une touche</h2>
+      <p>Une fois réglé (une seule fois), le bouton « Publier maintenant » met en ligne la dernière version du site. Les confrères qui ouvrent le lien la voient en 1 à 10 minutes. Plus besoin de déposer un fichier.</p>
+      <details>
+        <summary>Comment le régler (une seule fois)</summary>
+        <ol>
+          <li>Créez un compte gratuit sur github.com.</li>
+          <li>Créez un dépôt (« New repository ») : nom <b>kansebula</b>, réglé sur <b>Public</b>, avec la case <b>« Add a README file »</b> cochée.</li>
+          <li>Créez un jeton : Settings, Developer settings, Personal access tokens, Tokens (classic), « Generate new token (classic) ». Cochez seulement <b>public_repo</b>, choisissez la durée la plus longue, puis copiez le jeton (il ne s'affiche qu'une fois).</li>
+          <li>Revenez ici, remplissez les trois champs ci-dessous et touchez « Publier maintenant ».</li>
+        </ol>
+        <p class="vide">Le dépôt est public : le contenu du site est donc lisible par tous, comme le site lui-même. Les numéros WhatsApp et le lien du groupe n'y sont jamais.</p>
+      </details>
+      <label for="ghUser">Identifiant GitHub</label>
+      <input id="ghUser" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <label for="ghRepo">Nom du dépôt</label>
+      <input id="ghRepo" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="kansebula">
+      <label for="ghToken">Jeton d'accès</label>
+      <input id="ghToken" type="password" autocomplete="off" placeholder="ghp_…">
+      <div class="rang"><button class="btn" id="publier" type="button">Publier maintenant</button></div>
+      <p id="etatPublication" class="vide"></p>
+    </div>
+    <div class="carte">
+      <h2>Sauvegarde</h2>
+      <p>Les données restent dans le navigateur de cet appareil. Téléchargez une sauvegarde après chaque modification importante.</p>
+      <div class="rang">
+        <button class="btn" id="exporter">Télécharger la sauvegarde</button>
+        <button class="btn clair" id="importer">Restaurer une sauvegarde</button>
+        <input type="file" id="fichierImport" accept=".json,application/json" hidden="">
+      </div>
+    </div>
+  </section>
+<button class="btn clair noprint" id="btnAdmin" hidden=""></button>
+</main>
+<div id="apercu" hidden=""></div>
+<div id="visionneuse" hidden="">
+  <img id="grandePhoto" alt="">
+  <p id="nomPhoto"></p>
+  <div class="rang">
+    <button class="btn edit" id="changerPhoto" type="button">Changer la photo</button>
+    <button class="btn danger edit" id="retirerPhoto" type="button">Retirer</button>
+    <button class="btn clair" id="fermerPhoto" type="button">Fermer</button>
+  </div>
+</div>
+<input type="file" id="fichierPersonne" accept="image/*" hidden="">
+<div id="message" role="status"></div>
+<div id="barreClasser" class="noprint edit" hidden="">
+  <div><strong id="nbSel">0</strong> coché(s). Mettre en :</div>
+  <div class="rang">
+    <button class="btn petit" data-promo="Bac 3">Bac 3</button>
+    <button class="btn petit" data-promo="Bac 2">Bac 2</button>
+    <button class="btn petit" data-promo="Bac 1">Bac 1</button>
+    <button class="btn clair petit" id="cocherSans">Cocher ceux sans promotion</button>
+  </div>
+</div>
+
+<script id="donnees">window.PUBLIE={"titre":"Communauté Salésienne de Kansebula","photo":"","confreres":[{"id":"mxiqqcg9e1rao","nom":"MWENJI Faustin","promo":"Bac 1","naissance":"2000-08-28","parrain":"MANEGE Rock"},{"id":"mxiqr6wgg97yp","nom":"BWANGA MICHEL","promo":"Bac 1","naissance":"2000-09-02","parrain":"BUKASA Ibrahim"},{"id":"mxkmyk4fmzyjq","nom":"MBUYU Raphael","promo":"","naissance":"2000-09-09","parrain":"KAMONA Bernard"},{"id":"mxkmyk4fvhue2","nom":"SELEMANI Pierre","promo":"","naissance":"2000-09-14","parrain":"SEFU Patrick"},{"id":"mxkmyk4f0t4g8","nom":"MASIRIKA Marcellin","promo":"","naissance":"2000-09-24","parrain":"KULIMUSHI André"},{"id":"mxkmyk4fk94wb","nom":"LUBUNGO Evans","promo":"","naissance":"2000-09-24","parrain":"KABASO Justin"},{"id":"mxkmyk4fxzbm0","nom":"BAZIBUHE Fidèle","promo":"","naissance":"2000-09-25","parrain":"LOMBANYA Raphael"},{"id":"mxkmyk4fktlf1","nom":"BESINGE Raphael","promo":"","naissance":"2000-09-29","parrain":"MASIRIKA Marcellin"},{"id":"mxkmyk4fvfxe9","nom":"ENGINDA Dieu-merci","promo":"","naissance":"2000-09-29","parrain":"MPWETO Arthur"},{"id":"mxkmyk4fcnhp5","nom":"IRENGE Joseph","promo":"","naissance":"2000-10-04","parrain":"KYABA Steven"},{"id":"mxkmyk4fza8px","nom":"MALAJI Zéphyrin","promo":"","naissance":"2000-10-10","parrain":"MWANSA Mathieu"},{"id":"mxkmyk4fs9t5f","nom":"KONDWANI Daniel","promo":"","naissance":"2000-10-18","parrain":"AJUWAMUNGU Fidèle"},{"id":"mxkmyk4fqnt0e","nom":"KAMBALE Jérôme","promo":"","naissance":"2000-10-22","parrain":"KONDWANI Daniel"},{"id":"mxkmyk4f69qhn","nom":"NONDA Faustin","promo":"","naissance":"2000-10-25","parrain":"Lesley"},{"id":"mxkmyk4fh03v1","nom":"CIMANGA Grégoire","promo":"","naissance":"2000-10-25","parrain":"MURHULA Romain"},{"id":"mxkmyk4fy3e5i","nom":"MPWETO Arthur","promo":"","naissance":"2000-10-28","parrain":"NGOY Fulbert"},{"id":"mxkmyk4fve032","nom":"KULIMUSHI André","promo":"","naissance":"2000-10-28","parrain":"P. NYUNDA Pascal"},{"id":"mxkmyk4fyf13a","nom":"KWIBE Jacques","promo":"","naissance":"2000-10-29","parrain":"P. BANZA Yves"},{"id":"mxkmyk4ffz7dq","nom":"KAKULE Eusèbe","promo":"","naissance":"2000-11-02","parrain":"BACI Bernard"},{"id":"mxkmyk4flvvxb","nom":"KAMBALE Volonté","promo":"","naissance":"2000-11-02","parrain":"CHAMA Adrien"},{"id":"mxkmyk4f95rfv","nom":"MFUNDIKO Isaac","promo":"","naissance":"2000-11-04","parrain":"KWIBE Jacques"},{"id":"mxkmyk4fzk4ia","nom":"MUNGONGO Phineas","promo":"","naissance":"2000-11-09","parrain":"KAMBALE Daniel"},{"id":"mxkmyk4fjslf2","nom":"MWAPASA Joseph","promo":"","naissance":"2000-11-11","parrain":"KABILA Hermas"},{"id":"mxkmyk4fzidly","nom":"KABOBO Emmanuel","promo":"","naissance":"2000-11-27","parrain":"MWAPASA Joseph"},{"id":"mxkmyk4f36g2h","nom":"SEFU Patrick","promo":"","naissance":"2000-11-29","parrain":"SINDANO Aaron"},{"id":"mxkmyk4f7diwj","nom":"BACI Bernard","promo":"","naissance":"2000-12-02","parrain":"ENGINDA Dieu-merci"},{"id":"mxkmyk4f3q3wu","nom":"LOMBANYA Raphael","promo":"","naissance":"2000-12-02","parrain":"MUNGONGO Phineas"},{"id":"mxkmyk4f2zkt3","nom":"BUKASA Ibrahim","promo":"","naissance":"2000-12-07","parrain":"ATOWAYE Raphael"},{"id":"mxkmyk4fsbe4u","nom":"LUMBALA Angelo","promo":"","naissance":"2000-12-15","parrain":"ROSTAND Jean"},{"id":"mxkmyk4fwnq8t","nom":"IRENGE Yannick","promo":"","naissance":"2000-12-29","parrain":"P. PALUKU Prosper"},{"id":"mxkmyk4fj3cqy","nom":"KABASO Justin","promo":"","naissance":"2000-12-31","parrain":"TWITE Chérubin"},{"id":"mxkmyk4fig4rp","nom":"KAMFWA Ghislain","promo":"","naissance":"2000-12-31","parrain":"ZABURI Luc"},{"id":"mxkmyk4ftfuyk","nom":"MAMPASI Emile","promo":"","naissance":"2000-01-07","parrain":"P. Donatien MAMBEPA"},{"id":"mxkmyk4f6ens3","nom":"KWOKWO Lucien","promo":"","naissance":"2000-01-07","parrain":"MBUYU Raphael"},{"id":"mxkmyk4fjkyq3","nom":"KIBADI Paulin","promo":"","naissance":"2000-01-10","parrain":"P. LUKUSA David"},{"id":"mxkmyk4fsjth0","nom":"KAMONA Bernard","promo":"","naissance":"2000-01-15","parrain":"KAMFWA Ghislain"},{"id":"mxkmyk4fnyc3k","nom":"MANEGE Rock","promo":"","naissance":"2000-01-15","parrain":"MAPENDANO Olivier"},{"id":"mxkmyk4fxph71","nom":"MONGA Moise","promo":"","naissance":"2000-01-29","parrain":"CIMANGA Grégoire"},{"id":"mxkmyk4fll1v5","nom":"BUKASA Liévin","promo":"","naissance":"2000-02-09","parrain":"LUBUNGO Evans"},{"id":"mxkmyk4ffpgnz","nom":"AJUWAMUNGU Fidèle","promo":"","naissance":"2000-02-18","parrain":"BUKASA Liévin"},{"id":"mxkmyk4feijxe","nom":"ATUKUZWE Jérémie","promo":"","naissance":"2000-02-21","parrain":"KAMBALE Volonté"},{"id":"mxkmyk4fmlgu1","nom":"PALUKU David","promo":"","naissance":"2000-02-24","parrain":"LWAMBA Gauthier"},{"id":"mxkmyk4f4bh43","nom":"MWANSA Mathieu","promo":"","naissance":"2000-02-28","parrain":"KIBADI Paulin"},{"id":"mxkmyk4fd7kgv","nom":"WALISO Marc","promo":"","naissance":"2000-03-03","parrain":"ATUKUZWE Jérémie"},{"id":"mxkmyk4fwla0z","nom":"TWITE Chérubin","promo":"","naissance":"2000-03-18","parrain":"P. NGOY Polydor"},{"id":"mxkmyk4fpyh7q","nom":"KYABA Steven","promo":"","naissance":"2000-03-25","parrain":"WALISO Marc"},{"id":"mxkmyk4fmcumg","nom":"KABILA Hermas","promo":"","naissance":"2000-04-16","parrain":"MWENJI Faustin"},{"id":"mxkmyk4fsdrfu","nom":"LWAMBA Gauthier","promo":"","naissance":"2000-04-19","parrain":"P. POZZI Angelo"},{"id":"mxkmyk4f2ls9i","nom":"NGOY Fulbert","promo":"","naissance":"2000-04-20","parrain":"BESINGE Raphael"},{"id":"mxkmyk4ftgzqt","nom":"MURHULA Romain","promo":"","naissance":"2000-05-08","parrain":"IRENGE Joseph"},{"id":"mxkmyk4fbjc8x","nom":"ATOWAYE Raphael","promo":"","naissance":"2000-05-10","parrain":"MALAJI Zéphyrin"},{"id":"mxkmyk4fsbpu7","nom":"ROSTAND Jean","promo":"","naissance":"2000-05-11","parrain":"KABOBO Emmanuel"},{"id":"mxkmyk4fas8yd","nom":"ZABURI Luc","promo":"","naissance":"2000-05-17","parrain":"MFUNDIKO Isaac"},{"id":"mxkmyk4fl793f","nom":"SINDANO Aaron","promo":"","naissance":"2000-05-30","parrain":"NONDA Faustin"},{"id":"mxkmyk4fjgwud","nom":"PEZO Pierre","promo":"","naissance":"2000-06-14","parrain":"P. GAVIOLI Pierrot"},{"id":"mxkmyk4fqqa5w","nom":"Lesley","promo":"","naissance":"2000-06-15","parrain":"NDUITA Gustave"},{"id":"mxkmyk4f2vvfp","nom":"BUSANGU Armel","promo":"","naissance":"2000-06-16","parrain":"BWANGA Michel"},{"id":"mxkmyk4fmrz9f","nom":"MAPENDANO Olivier","promo":"","naissance":"2000-06-18","parrain":"SELEMANI Pierre"},{"id":"mxkmyk4fzlykf","nom":"NDUITA Gustave","promo":"","naissance":"2000-06-24","parrain":"IRENGE Yannick"},{"id":"mxkmyk4f9anz4","nom":"KAKULE Jérémie","promo":"","naissance":"2000-06-25","parrain":"PALUKU David"},{"id":"mxkmyk4f0xkxg","nom":"KAMBALE Daniel","promo":"","naissance":"2000-06-27","parrain":"LUMBALA Angelo"},{"id":"mxkmyk4f1ljmp","nom":"CHAMA Adrien","promo":"","naissance":"2000-06-20","parrain":"D. MBALA Joseph"}],"secteurs":[],"listes":{},"liturgie":null,"soustitre":"Tous salésiens de Don Bosco · Province d'Afrique Centrale","formateurs":[{"id":"mxiqe5psr6b6h","nom":"Père NYUNDA Pascal","statut":"Directeur de la communauté","naissance":"2000-04-18"},{"id":"mxiqfdlcew1ic","nom":"Père MAMBEPA Donatien","statut":"Vicaire","naissance":"2000-02-02"},{"id":"mxiqgmzrgpky9","nom":"Père LUKUSA Davaid","statut":"Économe","naissance":"2000-03-19"},{"id":"mxiqhy2o0udxo","nom":"Père NGOY Polydor","statut":"Secrétaire académique UDBL","naissance":"2000-08-30"},{"id":"mxiqk4gwujted","nom":"Père PALUKU Prosper","statut":"Professeur UDBL, Liturgiste","naissance":"2000-05-08"},{"id":"mxiqlhqw5c2s1","nom":"Père Banza Yves","statut":"Administrateur du budget UDBL","naissance":"2000-04-02"},{"id":"mxiqmmvk7t94y","nom":"Père POZZI Angelo","statut":"Confesseur","naissance":"2000-08-15"},{"id":"mxiqnb08o9fdz","nom":"Père GAVIOLI Piero","statut":"Confesseur","naissance":"2000-09-07"},{"id":"mxiqo5io6w2vh","nom":"Diacre MBALA Joseph","statut":"Formateur","naissance":"2000-03-22"}],"commissions":{},"activites":[],"horaire":{"5":[{"id":"mxis3dp58wh3p","debut":"05:30","fin":"","texte":"levée"}]},"infos":[],"site":"","absences":{},"taches":[{"nom":"Laudes","n":1},{"nom":"Milieu du jour","n":1},{"nom":"Vêpres","n":1},{"nom":"Acolyte","n":1},{"nom":"Lecteur","n":1},{"nom":"Lecture brève","n":1},{"nom":"Lecture au réfectoire","n":1},{"nom":"Chants","n":1}],"photosSite":false};</script>
+<script>
+/* copie de la page telle qu'elle est écrite, pour fabriquer le site */
+const SOURCE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const PUBLIE=window.PUBLIE;
+const CLE='communaute_kansebula_v1', MAX=150;
+const vierge=()=>({titre:'Communauté Salésienne de Kansebula',photo:'',confreres:[],secteurs:[],listes:{},liturgie:null,envoyes:{},soustitre:"Tous salésiens de Don Bosco · Province d'Afrique Centrale",formateurs:[],commissions:{},activites:[],horaire:{},infos:[],code:'',site:'',absences:{},taches:null,groupe:'',photosSite:false,github:null});
+const $=id=>document.getElementById(id);
+let data=vierge(), enEdition=null;
+if(PUBLIE)data=Object.assign(vierge(),PUBLIE);
+else try{const s=localStorage.getItem(CLE); if(s) data=Object.assign(vierge(),JSON.parse(s));}catch(e){}
+
+function message(t){const m=$('message');m.textContent=t;m.style.display='block';clearTimeout(message.t);message.t=setTimeout(()=>m.style.display='none',3500);}
+function normaliserNaissances(){[...data.formateurs,...data.confreres].forEach(p=>{if(p.naissance&&p.naissance.length===10)p.naissance='2000'+p.naissance.slice(4);});}
+normaliserNaissances();
+function enregistrer(){if(PUBLIE)return true;try{localStorage.setItem(CLE,JSON.stringify(data));return true;}catch(e){message("Enregistrement impossible : la mémoire de l'appareil est pleine. Faites une sauvegarde.");return false;}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function el(tag,attrs={},...enfants){const e=document.createElement(tag);Object.assign(e,attrs);e.append(...enfants);return e;}
+const bouton=(texte,classe,action)=>el('button',{type:'button',className:classe,textContent:texte,onclick:action});
+const tri=(a,b)=>a.nom.localeCompare(b.nom,'fr');
+
+/* Dates (heure locale) */
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const versDate=s=>{const [a,m,j]=s.split('-').map(Number);return new Date(a,m-1,j);};
+const longue=s=>versDate(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function age(s){const n=versDate(s),t=new Date();let a=t.getFullYear()-n.getFullYear();if(t.getMonth()<n.getMonth()||(t.getMonth()===n.getMonth()&&t.getDate()<n.getDate()))a--;return a;}
+const anniv=s=>versDate(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function remplirNaiss(){
+  for(const p of ['n','f']){
+    const j=document.getElementById(p+'Jour'),m=document.getElementById(p+'Mois');
+    j.append(el('option',{value:'',textContent:'Jour'}));m.append(el('option',{value:'',textContent:'Mois'}));
+    for(let i=1;i<=31;i++)j.append(el('option',{value:String(i).padStart(2,'0'),textContent:String(i)}));
+    MOIS.forEach((n,i)=>m.append(el('option',{value:String(i+1).padStart(2,'0'),textContent:n})));
+  }
+}
+remplirNaiss();
+const lireNaiss=p=>{const j=document.getElementById(p+'Jour').value,m=document.getElementById(p+'Mois').value;return j&&m?'2000-'+m+'-'+j:'';};
+const ecrireNaiss=(p,v)=>{document.getElementById(p+'Jour').value=v?v.slice(8,10):'';document.getElementById(p+'Mois').value=v?v.slice(5,7):'';};
+const naissValide=v=>!v||versDate(v).getMonth()+1===Number(v.slice(5,7));
+const estJourTravail=d=>d.getDay()===2||d.getDay()===5;
+function chercherJour(d,pas){const x=new Date(d);while(!estJourTravail(x))x.setDate(x.getDate()+pas);return x;}
+let jour=iso(chercherJour(new Date(),1));
+
+/* Titre et photo */
+$('titre').value=data.titre;
+$('titre').oninput=e=>{data.titre=e.target.value;enregistrer();};
+$('soustitre').value=data.soustitre;
+$('soustitre').oninput=e=>{data.soustitre=e.target.value;enregistrer();};
+function afficherPhoto(){if(data.photo){$('cadre').replaceChildren(el('img',{src:data.photo,alt:'Don Bosco'}));}else{$('cadre').textContent='Toucher pour mettre la photo de Don Bosco';}}
+$('cadre').onclick=()=>$('fichierPhoto').click();
+$('fichierPhoto').onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const url=URL.createObjectURL(f), img=new Image();
+  img.onload=()=>{
+    const r=Math.min(1,500/Math.max(img.width,img.height)), c=el('canvas',{width:img.width*r,height:img.height*r});
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    data.photo=c.toDataURL('image/jpeg',.85); URL.revokeObjectURL(url); enregistrer(); afficherPhoto();
+  };
+  img.onerror=()=>message("Cette image ne peut pas être lue.");
+  img.src=url; e.target.value='';
+};
+
+/* Photos des personnes */
+const initiales=n=>n.replace(/^(P\.|D\.|Père|Frère|Fr\.)\s+/i,'').split(/\s+/).filter(Boolean).slice(0,2).map(m=>m[0].toUpperCase()).join('');
+const trouverPersonne=id=>data.confreres.find(x=>x.id===id)||data.formateurs.find(x=>x.id===id);
+let photoPour=null, voit=null;
+function avatar(p){
+  const a=el('button',{type:'button',className:'avatar'+(p.photo?' avecPhoto':''),title:p.photo?'Voir la photo':'Ajouter une photo'});
+  if(p.photo)a.append(el('img',{src:p.photo,alt:p.nom}));else a.textContent=initiales(p.nom)||'?';
+  a.onclick=()=>{if(p.photo)voirPhoto(p);else if(!document.body.classList.contains('lecture'))choisirPhoto(p);};
+  return a;
+}
+function choisirPhoto(p){photoPour=p.id;$('fichierPersonne').click();}
+function voirPhoto(p){voit=p.id;$('grandePhoto').src=p.photo;$('grandePhoto').alt=p.nom;$('nomPhoto').textContent=p.nom;$('visionneuse').hidden=false;}
+function fermerPhoto(){$('visionneuse').hidden=true;voit=null;}
+$('fermerPhoto').onclick=fermerPhoto;
+$('visionneuse').onclick=e=>{if(e.target===$('visionneuse'))fermerPhoto();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('visionneuse').hidden)fermerPhoto();});
+$('changerPhoto').onclick=()=>{const p=trouverPersonne(voit);if(p)choisirPhoto(p);};
+$('retirerPhoto').onclick=()=>{
+  const p=trouverPersonne(voit);
+  if(!p||!confirm('Retirer la photo de '+p.nom+' ?'))return;
+  delete p.photo;enregistrer();fermerPhoto();toutAfficher();
+};
+$('fichierPersonne').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';
+  const p=trouverPersonne(photoPour);if(!f||!p)return;
+  const url=URL.createObjectURL(f), img=new Image();
+  img.onload=()=>{
+    const r=Math.min(1,360/Math.max(img.width,img.height)), c=el('canvas',{width:Math.round(img.width*r),height:Math.round(img.height*r)});
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    const avant=p.photo;p.photo=c.toDataURL('image/jpeg',.7);
+    if(!enregistrer()){if(avant)p.photo=avant;else delete p.photo;return;}
+    toutAfficher();if(!$('visionneuse').hidden)voirPhoto(p);message('Photo enregistrée.');
+  };
+  img.onerror=()=>message("Cette image ne peut pas être lue.");
+  img.src=url;
+};
+
+/* Onglets */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('actif'));
+  b.classList.add('actif'); $(b.dataset.onglet).classList.add('actif'); toutAfficher();
+});
+
+/* Confrères */
+function finEdition(){enEdition=null;$('formConfrere').reset();$('titreForm').textContent='Ajouter un confrère en formation';$('btnValider').textContent='Ajouter';$('btnAnnuler').hidden=true;}
+$('btnAnnuler').onclick=finEdition;
+$('formConfrere').onsubmit=e=>{
+  e.preventDefault();
+  const c={nom:$('nom').value.trim(),promo:$('promo').value,naissance:lireNaiss('n'),parrain:$('parrain').value.trim(),tel:$('tel').value.trim()};
+  if(!c.nom)return message('Écrivez le nom du confrère.');
+  if(!naissValide(c.naissance))return message('Cette date n\'existe pas : vérifiez le jour et le mois.');
+  if(c.tel&&!numero(c.tel))return message('Numéro WhatsApp incomplet ou incorrect.');
+  if(!enEdition&&data.confreres.length>=MAX)return message('Limite de 150 confrères atteinte.');
+  if(data.confreres.some(x=>x.id!==enEdition&&x.nom.toLowerCase()===c.nom.toLowerCase()))return message('Ce nom est déjà dans la liste.');
+  if(enEdition)Object.assign(data.confreres.find(x=>x.id===enEdition),c);
+  else data.confreres.push({id:uid(),...c});
+  message(enEdition?'Modification enregistrée.':c.nom+' ajouté.');
+  finEdition();enregistrer();toutAfficher();
+};
+function modifier(c){enEdition=c.id;$('nom').value=c.nom;$('promo').value=c.promo||'';ecrireNaiss('n',c.naissance);$('parrain').value=c.parrain;$('tel').value=c.tel||'';$('titreForm').textContent='Modifier un confrère';$('btnValider').textContent='Enregistrer';$('btnAnnuler').hidden=false;$('formConfrere').scrollIntoView({behavior:'smooth'});}
+function supprimer(c){
+  if(!confirm('Supprimer '+c.nom+' ?'))return;
+  data.confreres=data.confreres.filter(x=>x.id!==c.id);
+  for(const k in data.commissions)data.commissions[k]=data.commissions[k].filter(i=>i!==c.id);
+  for(const k in data.absences)data.absences[k]=data.absences[k].filter(i=>i!==c.id);
+  for(const l of Object.values(data.listes))for(const k in l)l[k]=l[k].filter(i=>i!==c.id);
+  if(enEdition===c.id)finEdition();
+  enregistrer();toutAfficher();
+}
+function afficherConfreres(){
+  $('compteur').textContent=data.confreres.length;
+  const q=$('recherche').value.toLowerCase();
+  const zone=$('listeConfreres'); zone.replaceChildren();
+  let i=0;
+  parPromotion().forEach(([promo,membres])=>{
+    const liste=membres.filter(c=>(c.nom+' '+c.parrain).toLowerCase().includes(q));
+    if(!liste.length)return;
+    zone.append(el('h3',{},promo+' ('+liste.length+') ',...(modeClasser?[bouton('Tout cocher','btn clair petit',()=>{liste.forEach(c=>selection.add(c.id));afficherConfreres();majBarre();})]:[])));
+    liste.forEach(c=>{
+      const naissance=c.naissance?'Anniversaire : '+anniv(c.naissance):'Anniversaire non indiqué';
+      const caseClasser=modeClasser?el('input',{type:'checkbox',className:'caseClasser',checked:selection.has(c.id),onchange:e=>{e.target.checked?selection.add(c.id):selection.delete(c.id);majBarre();}}):null;
+      zone.append(el('div',{className:'ligne'},
+        ...(caseClasser?[caseClasser]:[]),avatar(c),el('div',{className:'info'},el('strong',{textContent:(++i)+'. '+c.nom}),el('small',{textContent:naissance}),el('small',{textContent:'Parrain : '+(c.parrain||'non indiqué')}),el('small',{className:'prive',textContent:'WhatsApp : '+(c.tel||'non indiqué')})),
+        el('div',{className:'noprint'},bouton('Modifier','btn clair petit',()=>modifier(c)),' ',bouton('✕','btn danger petit',()=>supprimer(c)))));
+    });
+  });
+  if(!i)zone.append(el('p',{className:'vide',textContent:data.confreres.length?'Aucun résultat.':'Aucun confrère pour le moment.'}));
+}
+const PROMOS=['Bac 3','Bac 2','Bac 1'];
+function parPromotion(){
+  const tous=[...data.confreres].sort(tri);
+  return [...PROMOS.map(p=>[p,tous.filter(c=>c.promo===p)]),['Promotion à préciser',tous.filter(c=>!PROMOS.includes(c.promo))]].filter(g=>g[1].length);
+}
+$('recherche').oninput=afficherConfreres;
+
+/* Travail manuel */
+const listeDuJour=()=>data.listes[jour]||{};
+$('formSecteur').onsubmit=e=>{
+  e.preventDefault();const nom=$('nomSecteur').value.trim();if(!nom)return;
+  if(data.secteurs.some(s=>s.nom.toLowerCase()===nom.toLowerCase()))return message('Ce secteur existe déjà.');
+  data.secteurs.push({id:uid(),nom});$('formSecteur').reset();enregistrer();afficherTravail();
+};
+function afficherTravail(){
+  $('dateTravail').value=jour;$('jourTexte').textContent=longue(jour);afficherAbsents();
+  const liste=listeDuJour(), pris=new Set(Object.values(liste).flat()), zone=$('listeSecteurs');
+  zone.replaceChildren();
+  if(!data.secteurs.length)zone.append(el('p',{className:'vide',textContent:'Commencez par ajouter vos secteurs.'}));
+  data.secteurs.forEach(s=>{
+    const ids=liste[s.id]||[], membres=data.confreres.filter(c=>ids.includes(c.id)).sort(tri);
+    const puces=el('div');
+    membres.forEach(c=>puces.append(el('span',{className:'puce'+(estAbsent(c.id)?' absent':'')},c.nom+(estAbsent(c.id)?' (absent)':''),bouton('✕','noprint',()=>{data.listes[jour][s.id]=ids.filter(i=>i!==c.id);enregistrer();afficherTravail();}))));
+    if(!membres.length)puces.append(el('p',{className:'vide',textContent:'Personne pour le moment.'}));
+    const choix=el('select',{className:'noprint'},el('option',{value:'',textContent:'+ Ajouter un confrère'}));
+    data.confreres.filter(c=>!pris.has(c.id)).sort(tri).forEach(c=>choix.append(el('option',{value:c.id,textContent:estAbsent(c.id)?c.nom+' : ABSENT, ne peut pas être ajouté':c.nom,disabled:estAbsent(c.id)})));
+    choix.onchange=()=>{if(!choix.value)return;if(estAbsent(choix.value)){const x=confrere(choix.value);message((x?x.nom:'Ce confrère')+' est signalé absent ce jour : il ne peut pas être ajouté.');choix.value='';return;}data.listes[jour]??={};(data.listes[jour][s.id]??=[]).push(choix.value);enregistrer();afficherTravail();};
+    const actions=el('div',{className:'rang noprint'},
+      bouton('Renommer','btn clair petit',()=>{const n=(prompt('Nouveau nom du secteur',s.nom)||'').trim();if(n){s.nom=n;enregistrer();afficherTravail();}}),
+      bouton('Supprimer le secteur','btn danger petit',()=>{if(!confirm('Supprimer le secteur « '+s.nom+' » de toutes les listes ?'))return;data.secteurs=data.secteurs.filter(x=>x.id!==s.id);Object.values(data.listes).forEach(l=>delete l[s.id]);enregistrer();afficherTravail();}));
+    zone.append(el('div',{className:'carte'},el('h2',{textContent:s.nom+' ('+membres.length+')'}),puces,choix,actions));
+  });
+}
+$('dateTravail').onchange=e=>{
+  if(!e.target.value)return afficherTravail();
+  const d=versDate(e.target.value);
+  if(!estJourTravail(d))message('Travail manuel le mardi et le vendredi : date suivante choisie.');
+  jour=iso(chercherJour(d,1));afficherTravail();
+};
+function avancer(pas){const d=versDate(jour);d.setDate(d.getDate()+pas);jour=iso(chercherJour(d,pas));afficherTravail();}
+$('precedent').onclick=()=>avancer(-1);
+$('suivant').onclick=()=>avancer(1);
+$('reprendre').onclick=()=>{
+  const d=Object.keys(data.listes).filter(k=>k<jour&&Object.values(data.listes[k]).some(a=>a.length)).sort().pop();
+  if(!d)return message('Aucune liste précédente.');
+  if(Object.values(listeDuJour()).some(a=>a.length)&&!confirm('Remplacer la liste de ce jour ?'))return;
+  data.listes[jour]=JSON.parse(JSON.stringify(data.listes[d]));enregistrer();afficherTravail();message('Liste du '+longue(d)+' reprise.');
+};
+function texteListe(){
+  let t='*'+data.titre.trim()+'*\nTravail manuel du '+longue(jour)+'\n';
+  data.secteurs.forEach(s=>{
+    const m=data.confreres.filter(c=>(listeDuJour()[s.id]||[]).includes(c.id)).sort(tri);
+    t+='\n*'+s.nom+'*\n'+(m.length?m.map(c=>'- '+c.nom+(estAbsent(c.id)?' (absent)':'')).join('\n'):'- (personne)')+'\n';
+  });
+  if(tousLesAbsents().length)t+='\n*Absents*\n'+tousLesAbsents().map(p=>'- '+p.nom).join('\n')+'\n';
+  return t;
+}
+function copierTexte(t,ok_='Liste copiée.'){
+  const secours=()=>{const z=el('textarea',{value:t});document.body.append(z);z.select();const ok=document.execCommand('copy');z.remove();message(ok?ok_:'Copie impossible sur cet appareil.');};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>message(ok_),secours);else secours();
+}
+$('copier').onclick=()=>copierTexte(texteListe());
+$('imprimer').onclick=()=>window.print();
+
+/* Animation liturgique */
+const TACHES_DEFAUT=[['Laudes',1],['Milieu du jour',1],['Vêpres',1],['Acolyte',1],['Lecteur',1],['Lecture brève',1],['Lecture au réfectoire',1],['Chants',1]];
+function preparerTaches(){
+  const ancien=['Laudes','Milieu du jour','Vêpres','Acolyte','Lecteur','Lecture brève','Lecture au réfectoire'];
+  if(!Array.isArray(data.taches)||!data.taches.length)data.taches=TACHES_DEFAUT.map(([nom,n])=>({nom,n}));
+  const L=data.liturgie;
+  if(L){
+    L.extras=L.extras||{};L.remplacements=L.remplacements||{};
+    for(const k of Object.keys(L.remplacements)){
+      const m=k.match(/^(\d+)_(\d+)$/);
+      if(m&&ancien[m[2]]){L.remplacements[m[1]+'_'+ancien[m[2]]+'#0']=L.remplacements[k];delete L.remplacements[k];}
+    }
+  }
+}
+preparerTaches();
+/* Une « place » = une personne pour une tâche. Une tâche à 2 personnes a 2 places. */
+function emplacements(){
+  const s=[];
+  data.taches.forEach(t=>{for(let j=0;j<t.n;j++)s.push({base:t.nom,j,k:s.length});});
+  return s;
+}
+const taille=()=>emplacements().length;
+const numJour=s=>{const [a,m,j]=s.split('-').map(Number);return Date.UTC(a,m-1,j)/864e5;};
+const plus=(s,n)=>{const d=versDate(s);d.setDate(d.getDate()+n);return iso(d);};
+const courte=s=>versDate(s).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const periodeDe=s=>Math.floor((numJour(s)-numJour(data.liturgie.debut))/2);
+const confrere=id=>data.confreres.find(c=>c.id===id);
+const dates=p=>{const d=plus(data.liturgie.debut,2*p);return courte(d)+' et '+courte(plus(d,1));};
+const nbGroupes=()=>Math.max(1,Math.ceil(data.liturgie.ordre.length/taille()));
+/* La liste tourne en continu : une personne par place, groupe après groupe (tous les 2 jours). */
+function lignesPeriode(p){
+  const L=data.liturgie, ord=L.ordre, N=taille(), lignes=[];
+  emplacements().forEach(e=>{
+    const cle=p+'_'+e.base+'#'+e.j;
+    lignes.push({base:e.base,cle,extra:false,c:confrere((L.remplacements||{})[cle]||ord[(p*N+e.k)%ord.length])});
+  });
+  ((L.extras&&L.extras[p])||[]).forEach(x=>lignes.push({base:x.nom,extra:true,x,c:confrere(x.conf)}));
+  const total={},rang={};
+  lignes.forEach(l=>total[l.base]=(total[l.base]||0)+1);
+  lignes.forEach(l=>{rang[l.base]=(rang[l.base]||0)+1;l.nom=total[l.base]>1?l.base+' '+rang[l.base]:l.base;});
+  return lignes;
+}
+const nomDe=c=>c?c.nom:'(à choisir)';
+function periodeTexte(d1,d2){
+  const a=versDate(d1),b=versDate(d2);
+  if(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear())
+    return 'du '+a.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})+' au '+b.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  return 'du '+longue(d1)+' au '+longue(d2);
+}
+let periode=0;
+function periodeActuelle(){return data.liturgie?Math.max(0,periodeDe(iso(new Date()))):0;}
+$('debutCycle').value=data.liturgie?data.liturgie.debut:iso(new Date());
+function ordreChoisi(mode){
+  const l=[...data.confreres].sort(tri);
+  if(mode==='promo'){const r=c=>{const i=PROMOS.indexOf(c.promo);return i<0?9:i;};l.sort((a,b)=>r(a)-r(b)||tri(a,b));}
+  if(mode==='hasard')for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]];}
+  return l.map(c=>c.id);
+}
+$('creerCycle').onclick=()=>{
+  const debut=$('debutCycle').value, N=taille();
+  if(!debut)return message('Choisissez le premier jour.');
+  if(data.confreres.length<N)return message('Ajoutez au moins '+N+' confrères (une personne par place).');
+  if(data.liturgie&&!confirm("Remplacer le cycle actuel ? Les remplacements et les tâches ajoutées à un groupe seront effacés."))return;
+  data.liturgie={debut,ordre:ordreChoisi($('ordreCycle').value),remplacements:{},extras:{}};
+  periode=periodeActuelle();enregistrer();toutAfficher();message('Cycle créé.');
+};
+$('supprimerCycle').onclick=()=>{
+  if(!data.liturgie)return;
+  if(!confirm("Supprimer tout le cycle ? Les groupes, les remplacements et les tâches ajoutées à un groupe seront effacés. Vos confrères et votre liste de tâches ne sont pas touchés."))return;
+  data.liturgie=null;periode=0;enregistrer();toutAfficher();
+  message('Cycle supprimé. Vous pouvez en créer un nouveau.');
+};
+/* Tâches permanentes */
+function changerTaches(){enregistrer();afficherLiturgie();}
+function afficherTaches(){
+  const z=$('listeTaches');z.replaceChildren();
+  data.taches.forEach((t,i)=>z.append(el('div',{className:'ligne'},
+    el('div',{className:'info'},el('strong',{textContent:t.nom})),
+    el('div',{className:'rang',style:'margin:0;flex-wrap:nowrap'},
+      bouton('−','btn clair petit',()=>{if(t.n>1){t.n--;changerTaches();}}),
+      el('b',{textContent:t.n}),
+      bouton('+','btn clair petit',()=>{if(t.n<12){t.n++;changerTaches();}}),
+      bouton('✕','btn danger petit',()=>{
+        if(data.taches.length<2)return message('Gardez au moins une tâche.');
+        if(!confirm('Retirer la tâche « '+t.nom+' » ?'))return;
+        data.taches.splice(i,1);changerTaches();})))));
+  $('totalTaches').textContent='Total : '+taille()+' personnes par groupe.';
+  const dl=$('nomsTaches');dl.replaceChildren(...data.taches.map(t=>el('option',{value:t.nom})));
+}
+$('ajouterTache').onclick=()=>{
+  const nom=$('tNom').value.trim(), n=Math.min(12,Math.max(1,parseInt($('tNombre').value,10)||1));
+  if(!nom)return message('Écrivez le nom de la tâche.');
+  if(data.taches.some(t=>t.nom.toLowerCase()===nom.toLowerCase()))return message('Cette tâche existe déjà : changez son nombre avec + ou −.');
+  if(data.taches.length>=20)return message('20 tâches au maximum.');
+  data.taches.push({nom,n});$('tNom').value='';$('tNombre').value='1';
+  changerTaches();message('Tâche ajoutée. Les groupes sont recalculés.');
+};
+$('tachesDefaut').onclick=()=>{
+  if(!confirm('Revenir aux 8 tâches de départ (Laudes, Milieu du jour, Vêpres, Acolyte, Lecteur, Lecture brève, Lecture au réfectoire, Chants) ?'))return;
+  data.taches=TACHES_DEFAUT.map(([nom,n])=>({nom,n}));changerTaches();
+};
+/* Tâches ajoutées à un seul groupe */
+function ajouterExtra(nom,conf){
+  const L=data.liturgie;if(!L)return;
+  L.extras=L.extras||{};(L.extras[periode]??=[]).push({id:uid(),nom,conf:conf||''});
+  enregistrer();afficherLiturgie();
+}
+$('extraAjouter').onclick=()=>{
+  const nom=$('extraNom').value.trim();
+  if(!nom)return message('Écrivez le nom de la tâche (par exemple : Acolyte).');
+  const std=data.taches.find(t=>t.nom.toLowerCase()===nom.toLowerCase());
+  ajouterExtra(std?std.nom:nom,$('extraConf').value);$('extraNom').value='';
+};
+const debutDuCycle=()=>{const n=nbGroupes();return Math.floor(periode/n)*n;};
+function listeConfreres_(valeur){
+  const choix=el('select',{className:'noprint'},el('option',{value:'',textContent:'(à choisir)'}));
+  [...data.confreres].sort(tri).forEach(x=>choix.append(el('option',{value:x.id,textContent:x.nom})));
+  choix.value=valeur;return choix;
+}
+function afficherLiturgie(){
+  const L=data.liturgie;
+  afficherTaches();
+  $('zoneCycle').hidden=!L;
+  $('supprimerCycle').hidden=!L;
+  if(!L){$('avisCycle').textContent='Aucun cycle pour le moment. Choisissez le premier jour, puis touchez « Créer le cycle ».';return;}
+  const change=data.confreres.some(c=>!L.ordre.includes(c.id))||L.ordre.some(id=>!confrere(id));
+  $('avisCycle').textContent=change?'La liste des confrères a changé : recréez le cycle pour en tenir compte.':'';
+  $('titrePeriode').textContent=dates(periode);
+  const zone=$('tachesPeriode');zone.replaceChildren();
+  lignesPeriode(periode).forEach(l=>{
+    const choix=listeConfreres_(l.c?l.c.id:'');
+    choix.onchange=()=>{
+      if(l.extra)l.x.conf=choix.value;
+      else{L.remplacements=L.remplacements||{};if(choix.value)L.remplacements[l.cle]=choix.value;else delete L.remplacements[l.cle];}
+      enregistrer();afficherLiturgie();
+    };
+    const action=l.extra
+      ?bouton('✕ Retirer','btn danger petit edit noprint',()=>{L.extras[periode]=L.extras[periode].filter(x=>x!==l.x);enregistrer();afficherLiturgie();})
+      :bouton('＋ Place','btn clair petit edit noprint',()=>ajouterExtra(l.base,''));
+    zone.append(el('div',{className:'tache'},el('b',{textContent:l.nom}),el('div',{className:'rang noprint',style:'margin:0'},choix,action),el('span',{className:'printonly',textContent:nomDe(l.c)})));
+  });
+  $('extraConf').replaceWith(Object.assign(listeConfreres_(''),{id:'extraConf'}));
+  const groupes=$('listeGroupes');groupes.replaceChildren();
+  const premier=debutDuCycle(), n=nbGroupes();
+  for(let i=0;i<n;i++){
+    const bloc=el('div',{className:'tache'},el('strong',{textContent:'Groupe '+(i+1)+' : '+dates(premier+i)}));
+    lignesPeriode(premier+i).forEach(l=>bloc.append(el('div',{textContent:l.nom+' : '+nomDe(l.c)})));
+    groupes.append(bloc);
+  }
+}
+$('periodeAvant').onclick=()=>{periode=Math.max(0,periode-1);afficherLiturgie();};
+$('periodeApres').onclick=()=>{periode++;afficherLiturgie();};
+$('periodeAujourdhui').onclick=()=>{periode=periodeActuelle();afficherLiturgie();};
+$('copierCycle').onclick=()=>{
+  const premier=debutDuCycle();let t='*'+data.titre.trim()+'*\nAnimation liturgique\n';
+  for(let i=0;i<nbGroupes();i++){
+    t+='\n*Groupe '+(i+1)+' : '+dates(premier+i)+'*\n'+lignesPeriode(premier+i).map(l=>l.nom+' : '+nomDe(l.c)).join('\n')+'\n';
+  }
+  copierTexte(t);
+};
+$('imprimerCycle').onclick=()=>window.print();
+
+/* Rappels WhatsApp */
+function numero(tel){
+  let n=(tel||'').replace(/\D/g,'');
+  if(n.startsWith('00'))n=n.slice(2);
+  else if(n.startsWith('0'))n='243'+n.slice(1);
+  return n.length>=11&&n.length<=15?n:'';
+}
+function tachesDe(id,date,tout){
+  const t=[];
+  if(data.liturgie&&numJour(date)>=numJour(data.liturgie.debut)){
+    const p=periodeDe(date), d1=plus(data.liturgie.debut,2*p);
+    if(date===d1||tout)lignesPeriode(p).forEach(l=>{if(l.c&&l.c.id===id)t.push({genre:'Animation liturgique',detail:l.base,quand:periodeTexte(d1,plus(d1,1))});});
+  }
+  if(estJourTravail(versDate(date))&&!estAbsent(id,date)){
+    const l=data.listes[date]||{};
+    data.secteurs.forEach(s=>{if((l[s.id]||[]).includes(id))t.push({genre:'Travail manuel',detail:'secteur '+s.nom,quand:'le '+longue(date)});});
+  }
+  return t;
+}
+function messageRappel(c,date,t){
+  const demain=date===plus(iso(new Date()),1);
+  return 'Bonjour '+c.nom+',\n\nRappel'+(demain?' pour demain':'')+' : '+(t.length>1?'voici vos services :':'voici votre service :')+'\n\n'
+    +t.map(x=>'• *'+x.genre+'* — '+x.detail+' : '+x.quand).join('\n')
+    +'\n\nMerci pour votre disponibilité.\n— '+data.titre.trim();
+}
+$('dateRappel').value=plus(iso(new Date()),1);
+function afficherRappels(){
+  const date=$('dateRappel').value, zone=$('listeRappels');zone.replaceChildren();
+  if(!date)return;
+  [...data.confreres].sort(tri).forEach(c=>{
+    const t=tachesDe(c.id,date);if(!t.length)return;
+    const cle=date+'_'+c.id, n=numero(c.tel);
+    let action;
+    if(n){
+      action=el('a',{className:'btn petit'+(data.envoyes[cle]?' clair':''),href:'https://wa.me/'+n+'?text='+encodeURIComponent(messageRappel(c,date,t)),target:'_blank',rel:'noopener',textContent:data.envoyes[cle]?'Ouvert ✓':'Envoyer'});
+      action.onclick=()=>{data.envoyes[cle]=true;enregistrer();setTimeout(afficherRappels,300);};
+    }else action=el('small',{textContent:'Pas de numéro'});
+    zone.append(el('div',{className:'ligne'},el('div',{className:'info'},el('strong',{textContent:c.nom}),...t.map(x=>el('small',{textContent:x.genre+' — '+x.detail+' : '+x.quand}))),action));
+  });
+  if(!zone.children.length)zone.append(el('p',{className:'vide',textContent:'Aucun service ne commence ce jour-là. (Un service liturgique de deux jours est rappelé le premier jour.)'}));
+}
+$('dateRappel').onchange=afficherRappels;
+periode=periodeActuelle();
+
+/* Formateurs */
+let formateurEdite=null;
+function finFormateur(){formateurEdite=null;$('formFormateur').reset();$('titreFormateur').textContent='Ajouter un confrère formateur';$('fValider').textContent='Ajouter';$('fAnnuler').hidden=true;}
+$('fAnnuler').onclick=finFormateur;
+$('formFormateur').onsubmit=e=>{
+  e.preventDefault();
+  const f={nom:$('fNom').value.trim(),statut:$('fStatut').value.trim(),naissance:lireNaiss('f'),tel:$('fTel').value.trim()};
+  if(!f.nom||!f.statut)return message('Écrivez le nom et le statut.');
+  if(!naissValide(f.naissance))return message('Cette date n\'existe pas : vérifiez le jour et le mois.');
+  if(f.tel&&!numero(f.tel))return message('Numéro WhatsApp incomplet ou incorrect.');
+  if(!formateurEdite&&data.formateurs.length>=10)return message('Limite de 10 formateurs atteinte.');
+  if(formateurEdite)Object.assign(data.formateurs.find(x=>x.id===formateurEdite),f);else data.formateurs.push({id:uid(),...f});
+  finFormateur();enregistrer();toutAfficher();message('Formateur enregistré.');
+};
+function afficherFormateurs(){
+  $('compteurF').textContent=data.formateurs.length;
+  const zone=$('listeFormateurs');zone.replaceChildren();
+  if(!data.formateurs.length)zone.append(el('p',{className:'vide',textContent:'Aucun formateur pour le moment.'}));
+  data.formateurs.forEach((f,i)=>zone.append(el('div',{className:'ligne'},
+    avatar(f),el('div',{className:'info'},el('strong',{textContent:(i+1)+'. '+f.nom}),el('small',{className:f.statut?'':'vide',textContent:f.statut||'Statut à préciser'})),
+    el('div',{className:'noprint'},
+      bouton('Modifier','btn clair petit',()=>{formateurEdite=f.id;$('fNom').value=f.nom;$('fStatut').value=f.statut;ecrireNaiss('f',f.naissance);$('fTel').value=f.tel;$('titreFormateur').textContent='Modifier un formateur';$('fValider').textContent='Enregistrer';$('fAnnuler').hidden=false;$('formFormateur').scrollIntoView({behavior:'smooth'});}),' ',
+      bouton('✕','btn danger petit',()=>{if(!confirm('Supprimer '+f.nom+' ?'))return;data.formateurs=data.formateurs.filter(x=>x.id!==f.id);for(const k in data.absences)data.absences[k]=data.absences[k].filter(i=>i!==f.id);for(const k in data.commissions)data.commissions[k]=data.commissions[k].filter(i=>i!==f.id);finFormateur();enregistrer();toutAfficher();})))));
+}
+
+/* Commissions */
+const COMMISSIONS=[['sport','Commission Sport et Travail'],['famille','Commission Famille'],['liturgie','Commission Liturgique'],['culture','Commission Culturelle']];
+/* ordre : formateurs, puis Bac 3, Bac 2, Bac 1 */
+const tousLesConfreres=()=>[...data.formateurs.map(f=>({...f,mention:f.statut})),...parPromotion().flatMap(([p,l])=>l.map(c=>({...c,mention:PROMOS.includes(p)?p:''})))];
+const membresDe=cle=>tousLesConfreres().filter(c=>(data.commissions[cle]||[]).includes(c.id));
+function afficherCommissions(){
+  const zone=$('listeCommissions');zone.replaceChildren();
+  const tous=tousLesConfreres(), pris=new Set(Object.values(data.commissions).flat()), libres=tous.filter(c=>!pris.has(c.id));
+  zone.append(el('p',{className:'vide noprint',textContent:libres.length?'Confrères sans commission : '+libres.length:(tous.length?'Tous les confrères ont une commission.':'Ajoutez d\'abord les confrères.')}));
+  COMMISSIONS.forEach(([cle,nom])=>{
+    const membres=membresDe(cle), puces=el('div');
+    membres.forEach(c=>puces.append(el('span',{className:'puce'},c.nom+(c.mention?' · '+c.mention:''),bouton('✕','noprint',()=>{data.commissions[cle]=data.commissions[cle].filter(i=>i!==c.id);enregistrer();afficherCommissions();}))));
+    if(!membres.length)puces.append(el('p',{className:'vide',textContent:'Personne pour le moment.'}));
+    const choix=el('select',{className:'noprint'},el('option',{value:'',textContent:'+ Ajouter un confrère'}));
+    libres.forEach(c=>choix.append(el('option',{value:c.id,textContent:c.nom+(c.mention?' · '+c.mention:'')})));
+    choix.onchange=()=>{if(!choix.value)return;(data.commissions[cle]??=[]).push(choix.value);enregistrer();afficherCommissions();};
+    zone.append(el('div',{className:'carte'},el('h2',{textContent:nom+' ('+membres.length+')'}),puces,choix));
+  });
+}
+
+/* Agenda */
+$('aDate').value=iso(new Date());
+$('mois').value=iso(new Date()).slice(0,7);
+$('mois').onchange=()=>afficherAgenda();
+$('formActivite').onsubmit=e=>{
+  e.preventDefault();
+  const date=$('aDate').value, texte=$('aTexte').value.trim();
+  if(!date||!texte)return;
+  data.activites.push({id:uid(),date,texte});$('aTexte').value='';$('mois').value=date.slice(0,7);
+  enregistrer();afficherAgenda();message('Activité ajoutée.');
+};
+const nomMois=()=>{const t=versDate($('mois').value+'-01').toLocaleDateString('fr-FR',{month:'long',year:'numeric'});return t[0].toUpperCase()+t.slice(1);};
+function agendaDuMois(){
+  const [an,m]=$('mois').value.split('-').map(Number), jours=new Date(an,m,0).getDate(), res=[];
+  for(let j=1;j<=jours;j++){
+    const date=$('mois').value+'-'+String(j).padStart(2,'0'), items=[];
+    data.activites.filter(a=>a.date===date).forEach(a=>items.push({texte:a.texte,id:a.id}));
+    [...data.formateurs,...data.confreres].forEach(c=>{
+      if(!c.naissance)return;
+      const [,mn,jn]=c.naissance.split('-').map(Number);
+      const jf=(mn===2&&jn===29&&new Date(an,2,0).getDate()===28)?28:jn;
+      if(mn===m&&jf===j)items.push({texte:'🎂 Anniversaire de '+c.nom});
+    });
+    if(items.length)res.push({date,items});
+  }
+  return res;
+}
+const jourCourt=d=>versDate(d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'});
+function afficherAgenda(){
+  const zone=$('tableAgenda');zone.replaceChildren();
+  if(!$('mois').value)$('mois').value=iso(new Date()).slice(0,7);
+  $('titreAgenda').textContent='Agenda : '+nomMois();
+  const liste=agendaDuMois();
+  if(!liste.length)return zone.append(el('p',{className:'vide',textContent:'Rien de prévu ce mois-ci.'}));
+  const corps=el('tbody');
+  liste.forEach(({date,items})=>{
+    const cellule=el('td');
+    items.forEach(it=>{
+      const ligne=el('div',{},it.texte);
+      if(it.id)ligne.append(' ',bouton('✕','btn danger petit noprint',()=>{if(!confirm('Supprimer cette activité ?'))return;data.activites=data.activites.filter(a=>a.id!==it.id);enregistrer();afficherAgenda();}));
+      cellule.append(ligne);
+    });
+    corps.append(el('tr',{},el('td',{textContent:jourCourt(date)}),cellule));
+  });
+  zone.append(el('table',{},el('thead',{},el('tr',{},el('th',{textContent:'Date'}),el('th',{textContent:'Activités'}))),corps));
+}
+
+/* Images à partager : pages de 1080 px de large, tableaux soignés */
+const POLICE='Arial, Helvetica, sans-serif', SERIF='Georgia, "Times New Roman", serif';
+const jourLong=d=>{const t=versDate(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'});return t[0].toUpperCase()+t.slice(1);};
+function arrondi(x,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();}
+function normaliserSections(sections){
+  return sections.map(s=>{
+    if(s.rows)return s;
+    const lignes=s.lignes||[], deux=lignes.some(r=>r.d!==undefined);
+    return {titre:s.titre,cols:deux?[{t:'',w:.34,b:true},{t:'',w:.66}]:null,sansEntete:true,rows:lignes.map(r=>deux?[r.g,r.d]:[r.g])};
+  });
+}
+function dessinerImages(rubrique,sous,sections){
+  sections=normaliserSections(sections);
+  const L=1080,HMAX=1600,M=48,W=L-2*M,PIED=80,PADX=16,PADY=12,LH=38,HT=58,HE=46;
+  const mes=document.createElement('canvas').getContext('2d');
+  const couper=(texte,police,largeur)=>{
+    mes.font=police;const res=[];
+    String(texte).split('\n').forEach(par=>{
+      const mots=par.split(/\s+/).filter(Boolean);
+      if(!mots.length){res.push('');return;}
+      let l='';
+      for(let mot of mots){
+        const essai=l?l+' '+mot:mot;
+        if(mes.measureText(essai).width<=largeur){l=essai;continue;}
+        if(l)res.push(l);
+        while(mes.measureText(mot).width>largeur){let n=mot.length-1;while(n>1&&mes.measureText(mot.slice(0,n)).width>largeur)n--;res.push(mot.slice(0,n));mot=mot.slice(n);}
+        l=mot;
+      }
+      res.push(l);
+    });
+    return res.length?res:[''];
+  };
+  const photo=document.querySelector('#cadre img'), avecPhoto=photo&&photo.complete&&photo.naturalWidth;
+  const xT=avecPhoto?M+190:M;
+  const lt=couper(data.titre,'bold 46px '+SERIF,L-xT-M), ls=couper(data.soustitre,'italic 28px '+SERIF,L-xT-M);
+  const bande=Math.max(avecPhoto?240:0,lt.length*54+ls.length*36+70);
+  const lr=couper(rubrique,'bold 44px '+SERIF,W), lsr=sous?couper(sous,'28px '+POLICE,W):[];
+  const yRub=bande+30, depart=yRub+lr.length*54+(lsr.length?lsr.length*36+8:0)+44;
+  const pages=[[]],bas=[depart];let y=depart;
+  const dessiner=f=>{const yy=y;pages[pages.length-1].push(x=>f(x,yy));};
+  const avancer=h=>{y+=h;bas[pages.length-1]=y;};
+  const nouvelle=()=>{pages.push([]);y=depart;bas.push(depart);};
+  sections.forEach(sec=>{
+    const texte=!sec.cols, cols=sec.cols||[{t:'',w:1}];
+    const avecEntete=!texte&&!sec.sansEntete&&cols.some(c=>c.t);
+    const pos=[];let acc=0;cols.forEach(c=>{pos.push(M+acc*W);acc+=c.w;});
+    const largeurs=cols.map(c=>c.w*W);
+    const tete=suite=>{
+      if(sec.titre){
+        dessiner((x,yy)=>{
+          x.fillStyle='#143a66';arrondi(x,M,yy,W,HT,12);x.fill();
+          x.fillStyle='#fff';x.font='bold 30px '+POLICE;x.fillText(sec.titre[0].toUpperCase()+sec.titre.slice(1)+(suite?' (suite)':''),M+20,yy+39);
+          if(sec.compte!==undefined){x.textAlign='right';x.fillStyle='#f3deb0';x.font='26px '+POLICE;x.fillText(String(sec.compte),M+W-20,yy+38);x.textAlign='left';}
+        });
+        avancer(HT+6);
+      }
+      if(avecEntete){
+        dessiner((x,yy)=>{
+          x.fillStyle='#efe3c0';x.fillRect(M,yy,W,HE);x.fillStyle='#143a66';x.font='bold 22px '+POLICE;
+          cols.forEach((c,k)=>x.fillText(c.t.toUpperCase(),pos[k]+PADX,yy+30));
+        });
+        avancer(HE);
+      }
+    };
+    const rows=sec.rows.map(r=>({r,ls:(Array.isArray(r)?r:r.c).map((t,k)=>couper(t,(cols[k].b?'bold ':'')+'29px '+POLICE,largeurs[k]-2*PADX))}));
+    const hauteur=ls=>Math.max(...ls.map(l=>l.length))*LH+2*PADY;
+    const hEntete=(sec.titre?HT+6:0)+(avecEntete?HE:0);
+    const totalSec=hEntete+rows.reduce((a,o)=>a+hauteur(o.ls),0);
+    const place=HMAX-PIED-depart;
+    if(y>depart&&(totalSec<=place?y+totalSec>HMAX-PIED:y+hEntete+(rows[0]?hauteur(rows[0].ls):0)>HMAX-PIED))nouvelle();
+    tete(false);
+    rows.forEach(({r,ls},i)=>{
+      const h=hauteur(ls);
+      if(y+h>HMAX-PIED){nouvelle();tete(true);}
+      const rouge=!Array.isArray(r)&&r.rouge;
+      dessiner((x,yy)=>{
+        x.fillStyle=rouge?'#fbe9e7':(!texte&&i%2?'#f6f2e7':'#ffffff');x.fillRect(M,yy,W,h);
+        if(!texte){
+          x.strokeStyle='#ddd5bd';x.lineWidth=2;x.beginPath();
+          x.moveTo(M,yy+h);x.lineTo(M+W,yy+h);x.moveTo(M,yy);x.lineTo(M,yy+h);x.moveTo(M+W,yy);x.lineTo(M+W,yy+h);
+          pos.slice(1).forEach(px=>{x.moveTo(px,yy);x.lineTo(px,yy+h);});x.stroke();
+        }
+        ls.forEach((lg,k)=>{x.fillStyle=rouge?'#a8322d':'#1d2430';x.font=(cols[k].b?'bold ':'')+'29px '+POLICE;lg.forEach((t,j)=>x.fillText(t,pos[k]+PADX,yy+PADY+28+j*LH));});
+      });
+      avancer(h);
+    });
+    avancer(28);
+  });
+  const total=pages.length, aujourdhui=longue(iso(new Date()));
+  return pages.map((ops,n)=>{
+    const H=Math.min(HMAX,bas[n]+PIED), c=el('canvas',{width:L,height:H}), x=c.getContext('2d');
+    x.fillStyle='#fffdf8';x.fillRect(0,0,L,H);
+    const g=x.createLinearGradient(0,0,L,0);g.addColorStop(0,'#143a66');g.addColorStop(1,'#22548f');
+    x.fillStyle=g;x.fillRect(0,0,L,bande);x.fillStyle='#c9962c';x.fillRect(0,bande,L,8);
+    if(avecPhoto){
+      const w=150,h=190,e=Math.max(w/photo.naturalWidth,h/photo.naturalHeight),sw=w/e,sh=h/e;
+      x.fillStyle='#c9962c';arrondi(x,M-5,20,w+10,h+10,14);x.fill();
+      x.save();arrondi(x,M,25,w,h,10);x.clip();x.drawImage(photo,(photo.naturalWidth-sw)/2,(photo.naturalHeight-sh)/2,sw,sh,M,25,w,h);x.restore();
+    }
+    x.fillStyle='#fff';x.font='bold 46px '+SERIF;lt.forEach((t,i)=>x.fillText(t,xT,76+i*54));
+    x.fillStyle='#f3deb0';x.font='italic 28px '+SERIF;ls.forEach((t,i)=>x.fillText(t,xT,76+lt.length*54+i*36));
+    x.fillStyle='#143a66';x.font='bold 44px '+SERIF;lr.forEach((t,i)=>x.fillText(t,M,yRub+44+i*54));
+    x.fillStyle='#6b7280';x.font='28px '+POLICE;lsr.forEach((t,i)=>x.fillText(t,M,yRub+lr.length*54+28+i*36));
+    x.fillStyle='#c9962c';x.fillRect(M,depart-24,110,6);
+    ops.forEach(f=>f(x));
+    x.strokeStyle='#ddd5bd';x.lineWidth=2;x.beginPath();x.moveTo(M,H-PIED+22);x.lineTo(L-M,H-PIED+22);x.stroke();
+    x.fillStyle='#6b7280';x.font='22px '+POLICE;x.fillText(aujourdhui,M,H-PIED+56);
+    if(total>1){x.textAlign='right';x.fillText('Page '+(n+1)+' / '+total,L-M,H-PIED+56);x.textAlign='left';}
+    return c;
+  });
+}
+function montrerImages(rubrique,sections,nomFichier,sous){
+  if(!normaliserSections(sections).some(s=>s.rows.length))return message('Rien à mettre dans l\'image pour le moment.');
+  const zone=$('apercu');zone.replaceChildren();zone.hidden=false;
+  zone.append(el('div',{className:'rang'},bouton('✕ Fermer','btn clair',()=>zone.hidden=true)));
+  dessinerImages(rubrique,sous||'',sections).forEach((c,i,tout)=>{
+    const nom=nomFichier+(tout.length>1?'_'+(i+1):'')+'.png', url=c.toDataURL('image/png');
+    const actions=el('div',{className:'rang'},el('a',{className:'btn',href:url,download:nom,textContent:'⬇ Télécharger'+(tout.length>1?' la page '+(i+1):' l\'image')}));
+    c.toBlob(b=>{
+      const f=new File([b],nom,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))actions.append(bouton('Partager','btn clair',()=>navigator.share({files:[f]}).catch(()=>{})));
+    });
+    zone.append(el('img',{src:url,alt:rubrique}),actions);
+  });
+}
+$('imgConfreres').onclick=()=>{
+  let i=0;
+  montrerImages('Liste des confrères',[
+    {titre:'Confrères formateurs',compte:data.formateurs.length,cols:[{t:'Nom',w:.40,b:true},{t:'Statut',w:.38},{t:'Anniversaire',w:.22}],rows:data.formateurs.map(f=>[f.nom,f.statut||'',f.naissance?anniv(f.naissance):''])},
+    ...parPromotion().map(([p,l])=>({titre:p,compte:l.length+' confrères',cols:[{t:'N°',w:.08},{t:'Nom',w:.35,b:true},{t:'Anniversaire',w:.22},{t:'Parrain',w:.35}],rows:l.map(c=>[String(++i),c.nom,c.naissance?anniv(c.naissance):'',c.parrain||''])}))
+  ].filter(s=>s.rows.length),'confreres');
+};
+$('imgTravail').onclick=()=>{
+  const absents=tousLesAbsents();
+  montrerImages('Travail manuel',[
+    ...data.secteurs.map(s=>{
+      const m=data.confreres.filter(c=>(listeDuJour()[s.id]||[]).includes(c.id)).sort(tri);
+      return {titre:s.nom,compte:m.length,cols:[{t:'N°',w:.1},{t:'Confrère',w:.6,b:true},{t:'Présence',w:.3}],rows:m.map((c,i)=>({c:[String(i+1),c.nom,estAbsent(c.id)?'Absent':'Présent'],rouge:estAbsent(c.id)}))};
+    }),
+    {titre:'Absents ce jour',compte:absents.length,cols:[{t:'N°',w:.1},{t:'Confrère',w:.9,b:true}],rows:absents.map((p,i)=>({c:[String(i+1),p.nom],rouge:true}))}
+  ].filter(s=>s.rows.length),'travail_'+jour,longue(jour));
+};
+const sectionGroupe=(p,titre)=>({titre,cols:[{t:'Service',w:.42,b:true},{t:'Confrère',w:.58}],rows:lignesPeriode(p).map(l=>[l.nom,nomDe(l.c)])});
+$('imgPeriode').onclick=()=>{const d=plus(data.liturgie.debut,2*periode);montrerImages('Animation liturgique',[sectionGroupe(periode,periodeTexte(d,plus(d,1)))],'liturgie_'+d);};
+$('imgCycle').onclick=()=>{
+  const premier=debutDuCycle(), n=nbGroupes();
+  montrerImages('Animation liturgique : le cycle',Array.from({length:n},(_,i)=>{const d=plus(data.liturgie.debut,2*(premier+i));return sectionGroupe(premier+i,'Groupe '+(i+1)+' : '+periodeTexte(d,plus(d,1)));}),'liturgie_cycle');
+};
+$('imgCommissions').onclick=()=>montrerImages('Les commissions',COMMISSIONS.map(([cle,nom])=>{
+  const m=membresDe(cle);
+  return {titre:nom,compte:m.length+' membres',cols:[{t:'N°',w:.09},{t:'Nom',w:.5,b:true},{t:'Promotion / statut',w:.41}],rows:m.map((c,i)=>[String(i+1),c.nom,c.mention||''])};
+}).filter(s=>s.rows.length),'commissions');
+$('imgAgenda').onclick=()=>montrerImages('Agenda du mois',[{titre:'',cols:[{t:'Date',w:.26,b:true},{t:'Activités',w:.74}],rows:agendaDuMois().map(j=>[jourLong(j.date),j.items.map(i=>i.texte).join('\n')])}],'agenda_'+$('mois').value,nomMois());
+$('imgRappels').onclick=()=>{
+  const date=$('dateRappel').value;if(!date)return;
+  const rows=[];
+  [...data.confreres].sort(tri).forEach(c=>tachesDe(c.id,date,true).forEach((t,k)=>rows.push([k?'':c.nom,t.genre+' : '+t.detail,t.quand])));
+  montrerImages('Services et travaux',[{titre:'',cols:[{t:'Confrère',w:.3,b:true},{t:'Service',w:.37},{t:'Quand',w:.33}],rows}],'taches_'+date,longue(date));
+};
+
+/* Absents */
+const estAbsent=(id,date=jour)=>(data.absences[date]||[]).includes(id);
+const tousLesAbsents=()=>[...data.formateurs,...data.confreres].filter(p=>estAbsent(p.id)).sort(tri);
+function afficherAbsents(){
+  const zone=$('listeAbsents'),choix=$('choixAbsent');zone.replaceChildren();
+  const abs=tousLesAbsents();
+  abs.forEach(p=>zone.append(el('span',{className:'puce absent'},p.nom,bouton('✕','noprint',()=>{data.absences[jour]=data.absences[jour].filter(i=>i!==p.id);enregistrer();afficherTravail();}))));
+  if(!abs.length)zone.append(el('p',{className:'vide',textContent:'Aucun absent signalé.'}));
+  choix.replaceChildren(el('option',{value:'',textContent:'+ Marquer un absent'}));
+  [...data.formateurs,...data.confreres].filter(p=>!estAbsent(p.id)).sort(tri).forEach(p=>choix.append(el('option',{value:p.id,textContent:p.nom})));
+}
+$('choixAbsent').onchange=e=>{
+  if(!e.target.value)return;
+  (data.absences[jour]??=[]).push(e.target.value);enregistrer();afficherTravail();
+};
+
+/* Classer par promotion */
+let modeClasser=false;const selection=new Set();
+function majBarre(){
+  $('barreClasser').hidden=!modeClasser;$('nbSel').textContent=selection.size;
+  $('btnClasser').textContent=modeClasser?'✕ Terminer le classement':'☑ Classer par promotion';
+}
+$('btnClasser').onclick=()=>{modeClasser=!modeClasser;selection.clear();majBarre();afficherConfreres();};
+$('cocherSans').onclick=()=>{data.confreres.filter(c=>!PROMOS.includes(c.promo)).forEach(c=>selection.add(c.id));afficherConfreres();majBarre();};
+document.querySelectorAll('#barreClasser [data-promo]').forEach(b=>b.onclick=()=>{
+  if(!selection.size)return message('Cochez d\'abord des confrères.');
+  const n=selection.size;
+  data.confreres.forEach(c=>{if(selection.has(c.id))c.promo=b.dataset.promo;});
+  selection.clear();enregistrer();toutAfficher();majBarre();message(n+' confrère(s) placé(s) en '+b.dataset.promo+'.');
+});
+
+/* Importer une liste */
+const MOIS_FR={janvier:1,'février':2,fevrier:2,mars:3,avril:4,mai:5,juin:6,juillet:7,'août':8,aout:8,septembre:9,octobre:10,novembre:11,'décembre':12,decembre:12};
+const jm=(j,m)=>{if(m<1||m>12||j<1||j>31)return '';const v='2000-'+String(m).padStart(2,'0')+'-'+String(j).padStart(2,'0');return naissValide(v)?v:'';};
+function lireDate(t){
+  t=String(t||'').toLowerCase().trim();
+  let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return jm(+m[3],+m[2]);
+  m=t.match(/(\d{1,2})\s*[\/\-.]\s*(\d{1,2})/);if(m)return jm(+m[1],+m[2]);
+  m=t.match(/(\d{1,2})(?:er)?\s+([a-zéèêûô]+)/);if(m){const k=m[2],noms=Object.keys(MOIS_FR);const n=MOIS_FR[k]||(k.length>=3?[...new Set(noms.filter(x=>x.startsWith(k)).map(x=>MOIS_FR[x]))]:[]);const v=typeof n==='number'?n:(n.length===1?n[0]:0);if(v)return jm(+m[1],v);}
+  return '';
+}
+function analyserListe(texte){
+  const res=[];let ignorees=0;
+  texte.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    const parts=l.split(/\t|;|\|/).map(x=>x.trim()).filter(Boolean);
+    if(parts.some(x=>/^dates?$/i.test(x)||/^noms?\b/i.test(x)))return;
+    const iDate=parts.findIndex(x=>lireDate(x));
+    const naissance=iDate>=0?lireDate(parts[iDate]):'';
+    const autres=parts.filter((x,i)=>i!==iDate);
+    if(!autres.length)return;
+    if(autres.length<2)ignorees++;
+    res.push({nom:autres[0],naissance,parrain:autres[1]||''});
+  });
+  return {res,ignorees};
+}
+function importerListe(liste){
+  const existants=new Set([...data.confreres,...data.formateurs].map(c=>c.nom.toLowerCase()));
+  let ajoutes=0,doublons=0,limite=0;
+  liste.forEach(x=>{
+    const nom=String(x.nom||'').trim();if(!nom)return;
+    if(existants.has(nom.toLowerCase())){doublons++;return;}
+    if(data.confreres.length>=MAX){limite++;return;}
+    const nais=x.naissance&&x.naissance.length===10?'2000'+x.naissance.slice(4):'';
+    data.confreres.push({id:uid(),nom,promo:PROMOS.includes(x.promo)?x.promo:'',naissance:naissValide(nais)?nais:'',parrain:String(x.parrain||'').trim(),tel:''});
+    existants.add(nom.toLowerCase());ajoutes++;
+  });
+  enregistrer();toutAfficher();
+  message(ajoutes+' ajouté(s)'+(doublons?', '+doublons+' déjà présent(s)':'')+(limite?', '+limite+' refusé(s) : limite de 150':'')+'. Classez-les par promotion ci-dessous.');
+  return ajoutes;
+}
+const TITRES=new Set(['p','d','père','pere','abbé','abbe','frère','frere','fr','diacre','don','mgr']);
+const cleNom=n=>String(n||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z\s-]/g,' ').split(/\s+/).filter(t=>t&&!TITRES.has(t)).sort().join(' ');
+function importerFormateurs(liste){
+  let ajoutes=0,completes=0,limite=0;
+  liste.forEach(x=>{
+    const nom=String(x.nom||'').trim();if(!nom)return;
+    const nais=x.naissance&&x.naissance.length===10?'2000'+x.naissance.slice(4):'';
+    const ex=data.formateurs.find(f=>cleNom(f.nom)===cleNom(nom));
+    if(ex){if(!ex.naissance&&naissValide(nais)&&nais){ex.naissance=nais;completes++;}return;}
+    if(data.formateurs.length>=10){limite++;return;}
+    data.formateurs.push({id:uid(),nom,statut:String(x.statut||'').trim(),naissance:naissValide(nais)?nais:'',tel:''});
+    ajoutes++;
+  });
+  enregistrer();toutAfficher();
+  message(ajoutes+' formateur(s) ajouté(s)'+(completes?', '+completes+' anniversaire(s) complété(s)':'')+(limite?', '+limite+' refusé(s) : limite de 10':'')+'.');
+}
+$('btnImporter').onclick=()=>{
+  const {res,ignorees}=analyserListe($('texteImport').value);
+  if(!res.length)return message('Rien à importer : collez d\'abord votre liste.');
+  if(importerListe(res)||!res.length){$('texteImport').value='';$('blocImport').open=false;}
+  if(ignorees)setTimeout(()=>message(ignorees+' ligne(s) sans parrain : vérifiez les séparateurs.'),3800);
+};
+$('btnFichierListe').onclick=()=>$('fichierListe').click();
+$('fichierListe').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const t=String(r.result).trim();
+      if(t[0]==='{'||t[0]==='['){const j=JSON.parse(t);if(Array.isArray(j))importerListe(j);else{if(Array.isArray(j.formateurs))importerFormateurs(j.formateurs);if(Array.isArray(j.confreres))importerListe(j.confreres);}}
+      else importerListe(analyserListe(t).res);
+      $('blocImport').open=false;
+    }catch(x){message("Ce fichier n'est pas une liste valide.");}
+  };
+  r.readAsText(f);e.target.value='';
+};
+
+/* Informations */
+const texteInfo=i=>'*COMMUNIQUÉ*\n*'+i.titre+'*\n\n'+i.texte+'\n\n'+data.titre.trim()+(data.site?'\n'+data.site:'');
+const lienGroupe=t=>'https://wa.me/?text='+encodeURIComponent(t);
+/* Avec le lien du groupe : on copie le message et on ouvre le groupe. Sinon WhatsApp demande de choisir le groupe. */
+function versGroupe(t){
+  if(data.groupe){
+    let ok=false;
+    try{const z=el('textarea',{value:t});document.body.append(z);z.select();ok=document.execCommand('copy');z.remove();}catch(e){}
+    if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});
+    message('Message copié : dans le groupe, collez-le (appui long) puis envoyez.');
+    window.open(data.groupe,'_blank');
+  }else window.open(lienGroupe(t),'_blank');
+}
+function morceaux(texte){
+  return texte.split('\n').flatMap(l=>l.match(/.{1,600}(\s|$)|.{1,600}/g)||[' ']).map(g=>({g}));
+}
+$('formInfo').onsubmit=e=>{
+  e.preventDefault();
+  const titre=$('iTitre').value.trim(), texte=$('iTexte').value.trim();
+  if(!titre||!texte)return;
+  data.infos.unshift({id:uid(),date:iso(new Date()),titre,texte});$('formInfo').reset();
+  enregistrer();afficherInfos();message('Communiqué ajouté. Touchez « Envoyer au groupe ».');
+};
+function afficherInfos(){
+  const zone=$('listeInfos');zone.replaceChildren();
+  if(!data.groupe)zone.append(el('p',{className:'vide edit noprint',textContent:"Astuce : enregistrez le lien de votre groupe WhatsApp dans Réglages pour que « Envoyer au groupe » ouvre directement votre groupe."}));
+  if(!data.infos.length)zone.append(el('p',{className:'vide',textContent:'Aucun communiqué pour le moment.'}));
+  data.infos.forEach(i=>zone.append(el('div',{className:'carte'},
+    el('h2',{textContent:i.titre}),el('small',{textContent:longue(i.date)}),el('p',{className:'texte',textContent:i.texte}),
+    el('div',{className:'rang noprint'},
+      bouton('Envoyer au groupe','btn petit edit',()=>versGroupe(texteInfo(i))),
+      bouton('🖼 Image','btn clair petit',()=>montrerImages('Communiqué : '+i.titre,[{titre:longue(i.date),lignes:morceaux(i.texte)}],'communique_'+i.date)),
+      bouton('✕','btn danger petit edit',()=>{if(!confirm('Supprimer ce communiqué ?'))return;data.infos=data.infos.filter(x=>x.id!==i.id);enregistrer();afficherInfos();})))));
+}
+
+/* Horaire */
+const JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'], SEMAINE=[1,2,3,4,5,6,0];
+let horaireEdite=null;
+$('jourHoraire').value=String(new Date().getDay());
+const heure=h=>h.replace(':','h');
+const plage=x=>heure(x.debut)+(x.fin?' – '+heure(x.fin):'');
+const horaireDe=j=>[...(data.horaire[j]||[])].sort((a,b)=>a.debut.localeCompare(b.debut));
+function finHoraire(){horaireEdite=null;$('formHoraire').reset();$('titreFormHoraire').textContent="Ajouter à l'horaire";$('hValider').textContent='Ajouter';$('hAnnuler').hidden=true;}
+$('hAnnuler').onclick=finHoraire;
+$('jourHoraire').onchange=()=>{finHoraire();afficherHoraire();};
+$('formHoraire').onsubmit=e=>{
+  e.preventDefault();
+  const j=$('jourHoraire').value, x={debut:$('hDebut').value,fin:$('hFin').value,texte:$('hTexte').value.trim()};
+  if(!x.debut||!x.texte)return;
+  data.horaire[j]??=[];
+  const modifie=data.horaire[j].find(y=>y.id===horaireEdite);
+  if(modifie)Object.assign(modifie,x);else data.horaire[j].push({id:uid(),...x});
+  finHoraire();if(!modifie)$('hDebut').value=x.fin;
+  enregistrer();afficherHoraire();message('Horaire enregistré.');
+};
+$('copierVers').onchange=e=>{
+  const v=e.target.value, j=Number($('jourHoraire').value);e.target.value='';
+  if(!v)return;
+  if(!horaireDe(j).length)return message("L'horaire de ce jour est vide.");
+  const cibles=(v==='tous'?SEMAINE:v==='semaine'?[1,2,3,4,5,6]:[Number(v)]).filter(c=>c!==j);
+  if(!cibles.length||!confirm("Remplacer l'horaire de : "+cibles.map(c=>JOURS[c]).join(', ')+' ?'))return;
+  cibles.forEach(c=>data.horaire[c]=data.horaire[j].map(x=>({...x,id:uid()})));
+  enregistrer();message('Horaire copié.');
+};
+function afficherHoraire(){
+  const j=$('jourHoraire').value, liste=horaireDe(j), zone=$('tableHoraire');zone.replaceChildren();
+  $('titreHoraire').textContent='Horaire du '+JOURS[j].toLowerCase();
+  if(!liste.length)return zone.append(el('p',{className:'vide',textContent:'Horaire pas encore rempli.'}));
+  const corps=el('tbody');
+  liste.forEach(x=>corps.append(el('tr',{},el('td',{textContent:plage(x)}),el('td',{},el('div',{textContent:x.texte}),
+    el('div',{className:'edit noprint'},
+      bouton('Modifier','btn clair petit',()=>{horaireEdite=x.id;$('hDebut').value=x.debut;$('hFin').value=x.fin;$('hTexte').value=x.texte;$('titreFormHoraire').textContent="Modifier l'horaire";$('hValider').textContent='Enregistrer';$('hAnnuler').hidden=false;$('formHoraire').scrollIntoView({behavior:'smooth'});}),' ',
+      bouton('✕','btn danger petit',()=>{if(!confirm('Supprimer « '+x.texte+' » ?'))return;data.horaire[j]=data.horaire[j].filter(y=>y.id!==x.id);finHoraire();enregistrer();afficherHoraire();}))))));
+  zone.append(el('table',{},corps));
+}
+const sectionJour=j=>({titre:JOURS[j],cols:[{t:'Heure',w:.27,b:true},{t:'Activité',w:.73}],rows:horaireDe(j).map(x=>[plage(x),x.texte])});
+$('imgJour').onclick=()=>{const j=$('jourHoraire').value;montrerImages('Horaire de la communauté',[sectionJour(j)],'horaire_'+JOURS[j].toLowerCase());};
+$('imgSemaine').onclick=()=>montrerImages('Horaire de la semaine',SEMAINE.map(sectionJour).filter(x=>x.rows.length),'horaire_semaine');
+
+/* Code administrateur et mode lecture */
+let deverrouille=false;
+const empreinte=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.codePointAt(0),16777619)>>>0;return h.toString(36);};
+function majMode(){
+  const lecture=!!PUBLIE||(!!data.code&&!deverrouille);
+  document.body.classList.toggle('lecture',lecture);
+  $('titre').readOnly=$('soustitre').readOnly=lecture;
+  $('cadre').style.display=lecture&&!data.photo?'none':'';
+  $('btnAdmin').hidden=!!PUBLIE||!data.code;
+  $('btnAdmin').textContent=lecture?'🔒 Administrateur':'🔒 Verrouiller';
+  if(lecture&&document.querySelector('nav button.actif').matches('[data-onglet=rappels],[data-onglet=sauvegarde]'))document.querySelector('[data-onglet=infos]').click();
+}
+$('btnAdmin').onclick=()=>{
+  if(deverrouille){deverrouille=false;return majMode();}
+  const c=prompt('Code administrateur');
+  if(c===null)return;
+  if(empreinte(c)!==data.code)return message('Code incorrect.');
+  deverrouille=true;majMode();message('Modifications autorisées.');
+};
+$('enregistrerCode').onclick=()=>{
+  const c=$('nouveauCode').value;
+  if(c&&c.length<4)return message('Au moins 4 caractères.');
+  if(!c&&(!data.code||!confirm('Retirer le code administrateur ?')))return;
+  data.code=c?empreinte(c):'';deverrouille=true;$('nouveauCode').value='';enregistrer();majMode();
+  message(c?'Code enregistré. Notez-le bien.':'Code retiré.');
+};
+
+/* Site en lecture seule */
+$('groupeLien').value=data.groupe||'';
+$('groupeLien').onchange=e=>{
+  const v=e.target.value.trim();
+  if(v&&!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+/.test(v)){e.target.value=data.groupe||'';return message("Ce n'est pas un lien de groupe WhatsApp : il commence par https://chat.whatsapp.com/");}
+  data.groupe=v;enregistrer();afficherInfos();message(v?'Lien du groupe enregistré.':'Lien du groupe retiré.');
+};
+$('testerGroupe').onclick=()=>{if(!data.groupe)return message("Collez d'abord le lien du groupe.");window.open(data.groupe,'_blank');};
+$('photosSite').checked=!!data.photosSite;
+$('photosSite').onchange=e=>{data.photosSite=e.target.checked;enregistrer();};
+$('adresseSite').value=data.site;
+$('adresseSite').onchange=e=>{data.site=e.target.value.trim();enregistrer();afficherInfos();};
+$('partagerSite').onclick=()=>{
+  if(!data.site)return message("Écrivez d'abord l'adresse du site.");
+  versGroupe('Voici le site de la communauté (horaire, informations, listes) :\n'+data.site);
+};
+/* Publication en une touche sur GitHub Pages */
+const gh=()=>data.github||{};
+function majGithub(){
+  $('ghUser').value=gh().user||'';$('ghRepo').value=gh().repo||'kansebula';$('ghToken').value=gh().token||'';
+  $('etatPublication').textContent=gh().dernier?'Dernière publication : '+new Date(gh().dernier).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})+'.':'';
+}
+function lireGithub(){data.github={...gh(),user:$('ghUser').value.trim(),repo:$('ghRepo').value.trim(),token:$('ghToken').value.trim()};}
+['ghUser','ghRepo','ghToken'].forEach(i=>$(i).onchange=()=>{lireGithub();enregistrer();});
+const enBase64=t=>{const o=new TextEncoder().encode(t);let b='';for(let i=0;i<o.length;i+=0x8000)b+=String.fromCharCode(...o.subarray(i,i+0x8000));return btoa(b);};
+const apiGithub=(chemin,opts={})=>fetch('https://api.github.com'+chemin,{cache:'no-store',...opts,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+gh().token,'X-GitHub-Api-Version':'2022-11-28',...(opts.body?{'Content-Type':'application/json'}:{})}});
+async function diagnostic404(user,repo){
+  const sans=c=>fetch('https://api.github.com'+c,{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
+  const u=await sans('/users/'+encodeURIComponent(user));
+  if(u.status===404)return "L'identifiant « "+user+" » n'existe pas sur GitHub. Vérifiez-le : c'est le nom affiché sur votre page GitHub.";
+  const d=await sans('/repos/'+encodeURIComponent(user)+'/'+encodeURIComponent(repo));
+  if(d.ok)return "Le dépôt existe, mais ce jeton n'y donne pas accès. Créez un jeton « classic » avec la case public_repo cochée.";
+  const l=await sans('/users/'+encodeURIComponent(user)+'/repos?per_page=30');
+  const noms=l.ok?(await l.json()).map(x=>x.name):[];
+  return "Aucun dépôt PUBLIC nommé « "+repo+" » chez "+user+"."+(noms.length?" Vos dépôts publics : "+noms.join(', ')+".":" Vous n'avez aucun dépôt public.")+" Si votre dépôt existe, il est peut-être Privé : dans le dépôt, Settings, tout en bas « Change visibility », choisissez Public.";
+}
+$('publier').onclick=async()=>{
+  lireGithub();
+  const {user,repo,token}=gh();
+  if(!user||!repo||!token)return message("Remplissez l'identifiant, le nom du dépôt et le jeton.");
+  const bouton_=$('publier');bouton_.disabled=true;$('etatPublication').textContent='Publication en cours…';
+  try{
+    const chemin='/repos/'+encodeURIComponent(user)+'/'+encodeURIComponent(repo);
+    let r=await apiGithub(chemin);
+    if(r.status===401)throw new Error('Jeton refusé : vérifiez qu\'il est copié en entier, sans espace.');
+    if(r.status===404)throw new Error(await diagnostic404(user,repo));
+    if(!r.ok)throw new Error('GitHub a répondu par une erreur ('+r.status+').');
+    const info=await r.json();
+    if(info.permissions&&!info.permissions.push)throw new Error("Ce jeton n'a pas le droit d'écrire dans ce dépôt.");
+    const branche=info.default_branch||'main';
+    r=await apiGithub(chemin+'/contents/index.html?ref='+encodeURIComponent(branche));
+    const sha=r.ok?(await r.json()).sha:undefined;
+    data.site=data.site||'';
+    r=await apiGithub(chemin+'/contents/index.html',{method:'PUT',body:JSON.stringify({message:'Mise à jour du site',content:enBase64(contenuSite()),branch:branche,...(sha?{sha}:{})})});
+    if(r.status===401||r.status===403)throw new Error("GitHub refuse l'écriture : le jeton doit avoir la case « public_repo » cochée.");
+    if(!r.ok)throw new Error('Publication refusée (erreur '+r.status+'). Vérifiez que le dépôt a été créé avec « Add a README file ».');
+    let note='';
+    const pg=await apiGithub(chemin+'/pages');
+    if(pg.status===404){
+      const c=await apiGithub(chemin+'/pages',{method:'POST',body:JSON.stringify({source:{branch:branche,path:'/'}})});
+      if(!c.ok&&c.status!==409)note=" Activez GitHub Pages : dans le dépôt, Settings, Pages, branche principale, dossier racine.";
+    }
+    const adresse='https://'+user.toLowerCase()+'.github.io/'+(repo.toLowerCase()===user.toLowerCase()+'.github.io'?'':repo+'/');
+    data.site=adresse;$('adresseSite').value=adresse;data.github.dernier=new Date().toISOString();
+    enregistrer();afficherInfos();majGithub();
+    $('etatPublication').textContent+=' Adresse du site : '+adresse+(note?'':' (la toute première fois, comptez quelques minutes).')+note;
+    message('Site publié. Les confrères le verront à jour dans 1 à 10 minutes.');
+  }catch(e){
+    const msg=e instanceof TypeError?'Pas de connexion internet : réessayez.':e.message;
+    $('etatPublication').textContent=msg;message(msg);
+  }finally{bouton_.disabled=false;}
+};
+majGithub();
+function contenuSite(){
+  const public_=c=>{const {tel,photo,...r}=c;if(data.photosSite&&photo)r.photo=photo;if(r.naissance)r.naissance='2000'+r.naissance.slice(4);return r;};
+  const {code,envoyes,groupe,github,...reste}=data;
+  const depuis=plus(iso(new Date()),-7);
+  const pub={...reste,formateurs:data.formateurs.map(public_),confreres:data.confreres.map(public_),listes:Object.fromEntries(Object.entries(data.listes).filter(([d])=>d>=depuis)),absences:Object.fromEntries(Object.entries(data.absences).filter(([d])=>d>=depuis))};
+  const bloc='<script id="donnees">window.PUBLIE='+JSON.stringify(pub).replace(/</g,'\\u003c')+';<\/script>';
+  return SOURCE.replace(/<script id="donnees">[\s\S]*?<\/script>/,()=>bloc);
+}
+$('creerSite').onclick=()=>{
+  const a=el('a',{href:URL.createObjectURL(new Blob([contenuSite()],{type:'text/html'})),download:'index.html'});
+  document.body.append(a);a.click();a.remove();message('Fichier index.html créé.');
+};
+
+/* Sauvegarde */
+$('exporter').onclick=()=>{
+  const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({...data,github:data.github?{user:data.github.user,repo:data.github.repo}:null})],{type:'application/json'})),download:'sauvegarde_kansebula_'+iso(new Date())+'.json'});
+  document.body.append(a);a.click();a.remove();
+};
+$('importer').onclick=()=>$('fichierImport').click();
+$('fichierImport').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!Array.isArray(d.confreres)||!Array.isArray(d.secteurs))throw 0;
+      if(!confirm('Remplacer les données actuelles par cette sauvegarde ?'))return;
+      const ancienGh=data.github;data=Object.assign(vierge(),d);if(ancienGh)data.github={...(data.github||{}),...ancienGh};normaliserNaissances();preparerTaches();majGithub();$('groupeLien').value=data.groupe||'';$('photosSite').checked=!!data.photosSite;$('titre').value=data.titre;$('soustitre').value=data.soustitre;finFormateur();finHoraire();$('adresseSite').value=data.site;deverrouille=true;$('debutCycle').value=data.liturgie?data.liturgie.debut:iso(new Date());periode=periodeActuelle();finEdition();enregistrer();afficherPhoto();toutAfficher();message('Sauvegarde restaurée.');
+    }catch(x){message("Ce fichier n'est pas une sauvegarde valide.");}
+  };
+  r.readAsText(f);e.target.value='';
+};
+
+function toutAfficher(){afficherFormateurs();afficherConfreres();afficherTravail();afficherLiturgie();afficherCommissions();afficherAgenda();afficherRappels();afficherInfos();afficherHoraire();majMode();majBarre();}
+afficherPhoto();toutAfficher();
+</script></body></html>
