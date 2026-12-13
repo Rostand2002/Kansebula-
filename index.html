@@ -49,6 +49,26 @@
   .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
   .avatar:not(.avecPhoto){border:2px dashed #b8c0cf;color:#8a94a6}
   body.lecture .avatar:not(.avecPhoto){pointer-events:none;border-style:solid}
+  .puce.chef{background:#fff3d6;border:1px solid var(--or)}
+  .puce button.etoile{color:#b8860b}
+  .bureau p,.chefligne{margin:2px 0}
+  .chefligne{font-size:15px}
+  .grilleMedia{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+  @media(min-width:560px){.grilleMedia{grid-template-columns:repeat(3,1fr)}}
+  .moisMedia{grid-column:1/-1;margin:10px 2px 0}
+  .tuile{background:var(--carte);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .tuile .clic{border:0;padding:0;background:none;display:block;width:100%;cursor:pointer}
+  .tuile .vignette{display:flex;align-items:center;justify-content:center;aspect-ratio:1;width:100%;object-fit:cover;background:#e8edf5;color:var(--bleu)}
+  .tuile .vignette.pdf{font:700 30px system-ui,sans-serif;flex-direction:column;gap:4px;background:#fbe9e7;color:#a8322d}
+  .tuile .legende{padding:6px 8px 8px;font-size:13px;overflow-wrap:anywhere}
+  .tuile .legende small{display:block;color:var(--gris)}
+  .tuile .outils{position:absolute;top:4px;right:4px;display:flex;gap:4px}
+  .tuile .outils button{border:0;border-radius:50%;width:30px;height:30px;background:rgba(255,255,255,.92);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  #galerie{position:fixed;inset:0;background:rgba(10,20,35,.96);z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;padding:10px}
+  #galerie[hidden]{display:none}
+  #galImg{max-width:100%;max-height:66vh;object-fit:contain;touch-action:pan-y;border-radius:6px}
+  #galerie p{margin:0}
+  #galerie .rang{justify-content:center;margin:0}
   #visionneuse{position:fixed;inset:0;background:rgba(10,20,35,.94);z-index:11;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center}
   #visionneuse[hidden]{display:none}
   #visionneuse img{max-width:100%;max-height:68vh;border-radius:10px;background:#fff}
@@ -95,6 +115,9 @@
   <button data-onglet="liturgie">Liturgie</button>
   <button data-onglet="commissions">Commissions</button>
   <button data-onglet="agenda">Agenda</button>
+  <button data-onglet="rub_album">Album photo</button>
+  <button data-onglet="rub_journal">Journal philosophique</button>
+  <button data-onglet="rub_news">Kansas News</button>
   <button data-onglet="rappels">Rappels</button>
   <button data-onglet="sauvegarde">Réglages</button>
 </nav>
@@ -301,6 +324,10 @@
     <button class="btn noprint" id="imgCommissions">🖼 Image des commissions</button>
   </section>
 
+  <section id="rub_album"></section>
+  <section id="rub_journal"></section>
+  <section id="rub_news"></section>
+
   <section id="agenda">
     <form id="formActivite" class="carte noprint">
       <h2>Ajouter une activité</h2>
@@ -383,6 +410,7 @@
     </div>
     <div class="carte">
       <h2>Sauvegarde</h2>
+      <p class="vide">La sauvegarde contient vos listes et réglages, mais pas les photos et PDF des rubriques Album photo, Journal philosophique et Kansas News : ils restent dans ce navigateur et, une fois publiés, sur le site.</p>
       <p>Les données restent dans le navigateur de cet appareil. Téléchargez une sauvegarde après chaque modification importante.</p>
       <div class="rang">
         <button class="btn" id="exporter">Télécharger la sauvegarde</button>
@@ -394,6 +422,21 @@
 <button class="btn clair noprint" id="btnAdmin" hidden=""></button>
 </main>
 <div id="apercu" hidden=""></div>
+<div id="galerie" hidden="">
+  <p id="galCompteur"></p>
+  <img id="galImg" alt="">
+  <p id="galLegende"></p>
+  <div class="rang">
+    <button class="btn clair" id="galPrec" type="button">◀</button>
+    <button class="btn clair" id="galSuiv" type="button">▶</button>
+    <a class="btn clair" id="galTelecharger" download="">⬇ Télécharger</a>
+  </div>
+  <div class="rang">
+    <button class="btn edit" id="galModifier" type="button">✎ Légende et date</button>
+    <button class="btn danger edit" id="galSupprimer" type="button">Supprimer</button>
+    <button class="btn clair" id="galFermer" type="button">Fermer</button>
+  </div>
+</div>
 <div id="visionneuse" hidden="">
   <img id="grandePhoto" alt="">
   <p id="nomPhoto"></p>
@@ -415,7 +458,7 @@
   </div>
 </div>
 
-<script id="donnees">window.PUBLIE={"titre":"Communauté Salésienne de Kansebula","photo":"","confreres":[{"id":"mxiqqcg9e1rao","nom":"MWENJI Faustin","promo":"Bac 1","naissance":"2000-08-28","parrain":"MANEGE Rock"},{"id":"mxiqr6wgg97yp","nom":"BWANGA MICHEL","promo":"Bac 1","naissance":"2000-09-02","parrain":"BUKASA Ibrahim"},{"id":"mxkmyk4fmzyjq","nom":"MBUYU Raphael","promo":"","naissance":"2000-09-09","parrain":"KAMONA Bernard"},{"id":"mxkmyk4fvhue2","nom":"SELEMANI Pierre","promo":"","naissance":"2000-09-14","parrain":"SEFU Patrick"},{"id":"mxkmyk4f0t4g8","nom":"MASIRIKA Marcellin","promo":"","naissance":"2000-09-24","parrain":"KULIMUSHI André"},{"id":"mxkmyk4fk94wb","nom":"LUBUNGO Evans","promo":"","naissance":"2000-09-24","parrain":"KABASO Justin"},{"id":"mxkmyk4fxzbm0","nom":"BAZIBUHE Fidèle","promo":"","naissance":"2000-09-25","parrain":"LOMBANYA Raphael"},{"id":"mxkmyk4fktlf1","nom":"BESINGE Raphael","promo":"","naissance":"2000-09-29","parrain":"MASIRIKA Marcellin"},{"id":"mxkmyk4fvfxe9","nom":"ENGINDA Dieu-merci","promo":"","naissance":"2000-09-29","parrain":"MPWETO Arthur"},{"id":"mxkmyk4fcnhp5","nom":"IRENGE Joseph","promo":"","naissance":"2000-10-04","parrain":"KYABA Steven"},{"id":"mxkmyk4fza8px","nom":"MALAJI Zéphyrin","promo":"","naissance":"2000-10-10","parrain":"MWANSA Mathieu"},{"id":"mxkmyk4fs9t5f","nom":"KONDWANI Daniel","promo":"","naissance":"2000-10-18","parrain":"AJUWAMUNGU Fidèle"},{"id":"mxkmyk4fqnt0e","nom":"KAMBALE Jérôme","promo":"","naissance":"2000-10-22","parrain":"KONDWANI Daniel"},{"id":"mxkmyk4f69qhn","nom":"NONDA Faustin","promo":"","naissance":"2000-10-25","parrain":"Lesley"},{"id":"mxkmyk4fh03v1","nom":"CIMANGA Grégoire","promo":"","naissance":"2000-10-25","parrain":"MURHULA Romain"},{"id":"mxkmyk4fy3e5i","nom":"MPWETO Arthur","promo":"","naissance":"2000-10-28","parrain":"NGOY Fulbert"},{"id":"mxkmyk4fve032","nom":"KULIMUSHI André","promo":"","naissance":"2000-10-28","parrain":"P. NYUNDA Pascal"},{"id":"mxkmyk4fyf13a","nom":"KWIBE Jacques","promo":"","naissance":"2000-10-29","parrain":"P. BANZA Yves"},{"id":"mxkmyk4ffz7dq","nom":"KAKULE Eusèbe","promo":"","naissance":"2000-11-02","parrain":"BACI Bernard"},{"id":"mxkmyk4flvvxb","nom":"KAMBALE Volonté","promo":"","naissance":"2000-11-02","parrain":"CHAMA Adrien"},{"id":"mxkmyk4f95rfv","nom":"MFUNDIKO Isaac","promo":"","naissance":"2000-11-04","parrain":"KWIBE Jacques"},{"id":"mxkmyk4fzk4ia","nom":"MUNGONGO Phineas","promo":"","naissance":"2000-11-09","parrain":"KAMBALE Daniel"},{"id":"mxkmyk4fjslf2","nom":"MWAPASA Joseph","promo":"","naissance":"2000-11-11","parrain":"KABILA Hermas"},{"id":"mxkmyk4fzidly","nom":"KABOBO Emmanuel","promo":"","naissance":"2000-11-27","parrain":"MWAPASA Joseph"},{"id":"mxkmyk4f36g2h","nom":"SEFU Patrick","promo":"","naissance":"2000-11-29","parrain":"SINDANO Aaron"},{"id":"mxkmyk4f7diwj","nom":"BACI Bernard","promo":"","naissance":"2000-12-02","parrain":"ENGINDA Dieu-merci"},{"id":"mxkmyk4f3q3wu","nom":"LOMBANYA Raphael","promo":"","naissance":"2000-12-02","parrain":"MUNGONGO Phineas"},{"id":"mxkmyk4f2zkt3","nom":"BUKASA Ibrahim","promo":"","naissance":"2000-12-07","parrain":"ATOWAYE Raphael"},{"id":"mxkmyk4fsbe4u","nom":"LUMBALA Angelo","promo":"","naissance":"2000-12-15","parrain":"ROSTAND Jean"},{"id":"mxkmyk4fwnq8t","nom":"IRENGE Yannick","promo":"","naissance":"2000-12-29","parrain":"P. PALUKU Prosper"},{"id":"mxkmyk4fj3cqy","nom":"KABASO Justin","promo":"","naissance":"2000-12-31","parrain":"TWITE Chérubin"},{"id":"mxkmyk4fig4rp","nom":"KAMFWA Ghislain","promo":"","naissance":"2000-12-31","parrain":"ZABURI Luc"},{"id":"mxkmyk4ftfuyk","nom":"MAMPASI Emile","promo":"","naissance":"2000-01-07","parrain":"P. Donatien MAMBEPA"},{"id":"mxkmyk4f6ens3","nom":"KWOKWO Lucien","promo":"","naissance":"2000-01-07","parrain":"MBUYU Raphael"},{"id":"mxkmyk4fjkyq3","nom":"KIBADI Paulin","promo":"","naissance":"2000-01-10","parrain":"P. LUKUSA David"},{"id":"mxkmyk4fsjth0","nom":"KAMONA Bernard","promo":"","naissance":"2000-01-15","parrain":"KAMFWA Ghislain"},{"id":"mxkmyk4fnyc3k","nom":"MANEGE Rock","promo":"","naissance":"2000-01-15","parrain":"MAPENDANO Olivier"},{"id":"mxkmyk4fxph71","nom":"MONGA Moise","promo":"","naissance":"2000-01-29","parrain":"CIMANGA Grégoire"},{"id":"mxkmyk4fll1v5","nom":"BUKASA Liévin","promo":"","naissance":"2000-02-09","parrain":"LUBUNGO Evans"},{"id":"mxkmyk4ffpgnz","nom":"AJUWAMUNGU Fidèle","promo":"","naissance":"2000-02-18","parrain":"BUKASA Liévin"},{"id":"mxkmyk4feijxe","nom":"ATUKUZWE Jérémie","promo":"","naissance":"2000-02-21","parrain":"KAMBALE Volonté"},{"id":"mxkmyk4fmlgu1","nom":"PALUKU David","promo":"","naissance":"2000-02-24","parrain":"LWAMBA Gauthier"},{"id":"mxkmyk4f4bh43","nom":"MWANSA Mathieu","promo":"","naissance":"2000-02-28","parrain":"KIBADI Paulin"},{"id":"mxkmyk4fd7kgv","nom":"WALISO Marc","promo":"","naissance":"2000-03-03","parrain":"ATUKUZWE Jérémie"},{"id":"mxkmyk4fwla0z","nom":"TWITE Chérubin","promo":"","naissance":"2000-03-18","parrain":"P. NGOY Polydor"},{"id":"mxkmyk4fpyh7q","nom":"KYABA Steven","promo":"","naissance":"2000-03-25","parrain":"WALISO Marc"},{"id":"mxkmyk4fmcumg","nom":"KABILA Hermas","promo":"","naissance":"2000-04-16","parrain":"MWENJI Faustin"},{"id":"mxkmyk4fsdrfu","nom":"LWAMBA Gauthier","promo":"","naissance":"2000-04-19","parrain":"P. POZZI Angelo"},{"id":"mxkmyk4f2ls9i","nom":"NGOY Fulbert","promo":"","naissance":"2000-04-20","parrain":"BESINGE Raphael"},{"id":"mxkmyk4ftgzqt","nom":"MURHULA Romain","promo":"","naissance":"2000-05-08","parrain":"IRENGE Joseph"},{"id":"mxkmyk4fbjc8x","nom":"ATOWAYE Raphael","promo":"","naissance":"2000-05-10","parrain":"MALAJI Zéphyrin"},{"id":"mxkmyk4fsbpu7","nom":"ROSTAND Jean","promo":"","naissance":"2000-05-11","parrain":"KABOBO Emmanuel"},{"id":"mxkmyk4fas8yd","nom":"ZABURI Luc","promo":"","naissance":"2000-05-17","parrain":"MFUNDIKO Isaac"},{"id":"mxkmyk4fl793f","nom":"SINDANO Aaron","promo":"","naissance":"2000-05-30","parrain":"NONDA Faustin"},{"id":"mxkmyk4fjgwud","nom":"PEZO Pierre","promo":"","naissance":"2000-06-14","parrain":"P. GAVIOLI Pierrot"},{"id":"mxkmyk4fqqa5w","nom":"Lesley","promo":"","naissance":"2000-06-15","parrain":"NDUITA Gustave"},{"id":"mxkmyk4f2vvfp","nom":"BUSANGU Armel","promo":"","naissance":"2000-06-16","parrain":"BWANGA Michel"},{"id":"mxkmyk4fmrz9f","nom":"MAPENDANO Olivier","promo":"","naissance":"2000-06-18","parrain":"SELEMANI Pierre"},{"id":"mxkmyk4fzlykf","nom":"NDUITA Gustave","promo":"","naissance":"2000-06-24","parrain":"IRENGE Yannick"},{"id":"mxkmyk4f9anz4","nom":"KAKULE Jérémie","promo":"","naissance":"2000-06-25","parrain":"PALUKU David"},{"id":"mxkmyk4f0xkxg","nom":"KAMBALE Daniel","promo":"","naissance":"2000-06-27","parrain":"LUMBALA Angelo"},{"id":"mxkmyk4f1ljmp","nom":"CHAMA Adrien","promo":"","naissance":"2000-06-20","parrain":"D. MBALA Joseph"}],"secteurs":[],"listes":{},"liturgie":{"debut":"2026-12-12","ordre":["mxkmyk4ffpgnz","mxkmyk4fbjc8x","mxkmyk4feijxe","mxkmyk4f7diwj","mxkmyk4fxzbm0","mxkmyk4fktlf1","mxkmyk4f2zkt3","mxkmyk4fll1v5","mxkmyk4f2vvfp","mxiqr6wgg97yp","mxkmyk4f1ljmp","mxkmyk4fh03v1","mxkmyk4fvfxe9","mxkmyk4fcnhp5","mxkmyk4fwnq8t","mxkmyk4fj3cqy","mxkmyk4fmcumg","mxkmyk4fzidly","mxkmyk4ffz7dq","mxkmyk4f9anz4","mxkmyk4f0xkxg","mxkmyk4fqnt0e","mxkmyk4flvvxb","mxkmyk4fig4rp","mxkmyk4fsjth0","mxkmyk4fjkyq3","mxkmyk4fs9t5f","mxkmyk4fve032","mxkmyk4fyf13a","mxkmyk4f6ens3","mxkmyk4fpyh7q","mxkmyk4fqqa5w","mxkmyk4f3q3wu","mxkmyk4fk94wb","mxkmyk4fsbe4u","mxkmyk4fsdrfu","mxkmyk4fza8px","mxkmyk4ftfuyk","mxkmyk4fnyc3k","mxkmyk4fmrz9f","mxkmyk4f0t4g8","mxkmyk4fmzyjq","mxkmyk4f95rfv","mxkmyk4fxph71","mxkmyk4fy3e5i","mxkmyk4fzk4ia","mxkmyk4ftgzqt","mxkmyk4f4bh43","mxkmyk4fjslf2","mxiqqcg9e1rao","mxkmyk4fzlykf","mxkmyk4f2ls9i","mxkmyk4f69qhn","mxkmyk4fmlgu1","mxkmyk4fjgwud","mxkmyk4fsbpu7","mxkmyk4f36g2h","mxkmyk4fvhue2","mxkmyk4fl793f","mxkmyk4fwla0z","mxkmyk4fd7kgv","mxkmyk4fas8yd"],"remplacements":{},"extras":{}},"soustitre":"Tous salésiens de Don Bosco · Province d'Afrique Centrale","formateurs":[{"id":"mxiqe5psr6b6h","nom":"Père NYUNDA Pascal","statut":"Directeur de la communauté","naissance":"2000-04-18"},{"id":"mxiqfdlcew1ic","nom":"Père MAMBEPA Donatien","statut":"Vicaire","naissance":"2000-02-02"},{"id":"mxiqgmzrgpky9","nom":"Père LUKUSA Davaid","statut":"Économe","naissance":"2000-03-19"},{"id":"mxiqhy2o0udxo","nom":"Père NGOY Polydor","statut":"Secrétaire académique UDBL","naissance":"2000-08-30"},{"id":"mxiqk4gwujted","nom":"Père PALUKU Prosper","statut":"Professeur UDBL, Liturgiste","naissance":"2000-05-08"},{"id":"mxiqlhqw5c2s1","nom":"Père Banza Yves","statut":"Administrateur du budget UDBL","naissance":"2000-04-02"},{"id":"mxiqmmvk7t94y","nom":"Père POZZI Angelo","statut":"Confesseur","naissance":"2000-08-15"},{"id":"mxiqnb08o9fdz","nom":"Père GAVIOLI Piero","statut":"Confesseur","naissance":"2000-09-07"},{"id":"mxiqo5io6w2vh","nom":"Diacre MBALA Joseph","statut":"Formateur","naissance":"2000-03-22"}],"commissions":{},"activites":[],"horaire":{"5":[{"id":"mxis3dp58wh3p","debut":"05:30","fin":"","texte":"levée"}]},"infos":[],"site":"https://rostand2002.github.io/Kansebula-/","absences":{},"taches":[{"nom":"Laudes","n":1},{"nom":"Milieu du jour","n":1},{"nom":"Vêpres","n":1},{"nom":"Acolyte","n":1},{"nom":"Lecteur","n":1},{"nom":"Lecture brève","n":1},{"nom":"Lecture au réfectoire","n":1},{"nom":"Chants","n":1}],"photosSite":false};</script>
+<script id="donnees">window.PUBLIE={"titre":"Communauté Salésienne de Kansebula","photo":"","confreres":[{"id":"mxiqqcg9e1rao","nom":"MWENJI Faustin","promo":"Bac 1","naissance":"2000-08-28","parrain":"MANEGE Rock"},{"id":"mxiqr6wgg97yp","nom":"BWANGA MICHEL","promo":"Bac 1","naissance":"2000-09-02","parrain":"BUKASA Ibrahim"},{"id":"mxkmyk4fmzyjq","nom":"MBUYU Raphael","promo":"","naissance":"2000-09-09","parrain":"KAMONA Bernard"},{"id":"mxkmyk4fvhue2","nom":"SELEMANI Pierre","promo":"","naissance":"2000-09-14","parrain":"SEFU Patrick"},{"id":"mxkmyk4f0t4g8","nom":"MASIRIKA Marcellin","promo":"","naissance":"2000-09-24","parrain":"KULIMUSHI André"},{"id":"mxkmyk4fk94wb","nom":"LUBUNGO Evans","promo":"","naissance":"2000-09-24","parrain":"KABASO Justin"},{"id":"mxkmyk4fxzbm0","nom":"BAZIBUHE Fidèle","promo":"","naissance":"2000-09-25","parrain":"LOMBANYA Raphael"},{"id":"mxkmyk4fktlf1","nom":"BESINGE Raphael","promo":"","naissance":"2000-09-29","parrain":"MASIRIKA Marcellin"},{"id":"mxkmyk4fvfxe9","nom":"ENGINDA Dieu-merci","promo":"","naissance":"2000-09-29","parrain":"MPWETO Arthur"},{"id":"mxkmyk4fcnhp5","nom":"IRENGE Joseph","promo":"","naissance":"2000-10-04","parrain":"KYABA Steven"},{"id":"mxkmyk4fza8px","nom":"MALAJI Zéphyrin","promo":"","naissance":"2000-10-10","parrain":"MWANSA Mathieu"},{"id":"mxkmyk4fs9t5f","nom":"KONDWANI Daniel","promo":"","naissance":"2000-10-18","parrain":"AJUWAMUNGU Fidèle"},{"id":"mxkmyk4fqnt0e","nom":"KAMBALE Jérôme","promo":"","naissance":"2000-10-22","parrain":"KONDWANI Daniel"},{"id":"mxkmyk4f69qhn","nom":"NONDA Faustin","promo":"","naissance":"2000-10-25","parrain":"Lesley"},{"id":"mxkmyk4fh03v1","nom":"CIMANGA Grégoire","promo":"","naissance":"2000-10-25","parrain":"MURHULA Romain"},{"id":"mxkmyk4fy3e5i","nom":"MPWETO Arthur","promo":"","naissance":"2000-10-28","parrain":"NGOY Fulbert"},{"id":"mxkmyk4fve032","nom":"KULIMUSHI André","promo":"","naissance":"2000-10-28","parrain":"P. NYUNDA Pascal"},{"id":"mxkmyk4fyf13a","nom":"KWIBE Jacques","promo":"","naissance":"2000-10-29","parrain":"P. BANZA Yves"},{"id":"mxkmyk4ffz7dq","nom":"KAKULE Eusèbe","promo":"","naissance":"2000-11-02","parrain":"BACI Bernard"},{"id":"mxkmyk4flvvxb","nom":"KAMBALE Volonté","promo":"","naissance":"2000-11-02","parrain":"CHAMA Adrien"},{"id":"mxkmyk4f95rfv","nom":"MFUNDIKO Isaac","promo":"","naissance":"2000-11-04","parrain":"KWIBE Jacques"},{"id":"mxkmyk4fzk4ia","nom":"MUNGONGO Phineas","promo":"","naissance":"2000-11-09","parrain":"KAMBALE Daniel"},{"id":"mxkmyk4fjslf2","nom":"MWAPASA Joseph","promo":"","naissance":"2000-11-11","parrain":"KABILA Hermas"},{"id":"mxkmyk4fzidly","nom":"KABOBO Emmanuel","promo":"","naissance":"2000-11-27","parrain":"MWAPASA Joseph"},{"id":"mxkmyk4f36g2h","nom":"SEFU Patrick","promo":"","naissance":"2000-11-29","parrain":"SINDANO Aaron"},{"id":"mxkmyk4f7diwj","nom":"BACI Bernard","promo":"","naissance":"2000-12-02","parrain":"ENGINDA Dieu-merci"},{"id":"mxkmyk4f3q3wu","nom":"LOMBANYA Raphael","promo":"","naissance":"2000-12-02","parrain":"MUNGONGO Phineas"},{"id":"mxkmyk4f2zkt3","nom":"BUKASA Ibrahim","promo":"","naissance":"2000-12-07","parrain":"ATOWAYE Raphael"},{"id":"mxkmyk4fsbe4u","nom":"LUMBALA Angelo","promo":"","naissance":"2000-12-15","parrain":"ROSTAND Jean"},{"id":"mxkmyk4fwnq8t","nom":"IRENGE Yannick","promo":"","naissance":"2000-12-29","parrain":"P. PALUKU Prosper"},{"id":"mxkmyk4fj3cqy","nom":"KABASO Justin","promo":"","naissance":"2000-12-31","parrain":"TWITE Chérubin"},{"id":"mxkmyk4fig4rp","nom":"KAMFWA Ghislain","promo":"","naissance":"2000-12-31","parrain":"ZABURI Luc"},{"id":"mxkmyk4ftfuyk","nom":"MAMPASI Emile","promo":"","naissance":"2000-01-07","parrain":"P. Donatien MAMBEPA"},{"id":"mxkmyk4f6ens3","nom":"KWOKWO Lucien","promo":"","naissance":"2000-01-07","parrain":"MBUYU Raphael"},{"id":"mxkmyk4fjkyq3","nom":"KIBADI Paulin","promo":"","naissance":"2000-01-10","parrain":"P. LUKUSA David"},{"id":"mxkmyk4fsjth0","nom":"KAMONA Bernard","promo":"","naissance":"2000-01-15","parrain":"KAMFWA Ghislain"},{"id":"mxkmyk4fnyc3k","nom":"MANEGE Rock","promo":"","naissance":"2000-01-15","parrain":"MAPENDANO Olivier"},{"id":"mxkmyk4fxph71","nom":"MONGA Moise","promo":"","naissance":"2000-01-29","parrain":"CIMANGA Grégoire"},{"id":"mxkmyk4fll1v5","nom":"BUKASA Liévin","promo":"","naissance":"2000-02-09","parrain":"LUBUNGO Evans"},{"id":"mxkmyk4ffpgnz","nom":"AJUWAMUNGU Fidèle","promo":"","naissance":"2000-02-18","parrain":"BUKASA Liévin"},{"id":"mxkmyk4feijxe","nom":"ATUKUZWE Jérémie","promo":"","naissance":"2000-02-21","parrain":"KAMBALE Volonté"},{"id":"mxkmyk4fmlgu1","nom":"PALUKU David","promo":"","naissance":"2000-02-24","parrain":"LWAMBA Gauthier"},{"id":"mxkmyk4f4bh43","nom":"MWANSA Mathieu","promo":"","naissance":"2000-02-28","parrain":"KIBADI Paulin"},{"id":"mxkmyk4fd7kgv","nom":"WALISO Marc","promo":"","naissance":"2000-03-03","parrain":"ATUKUZWE Jérémie"},{"id":"mxkmyk4fwla0z","nom":"TWITE Chérubin","promo":"","naissance":"2000-03-18","parrain":"P. NGOY Polydor"},{"id":"mxkmyk4fpyh7q","nom":"KYABA Steven","promo":"","naissance":"2000-03-25","parrain":"WALISO Marc"},{"id":"mxkmyk4fmcumg","nom":"KABILA Hermas","promo":"","naissance":"2000-04-16","parrain":"MWENJI Faustin"},{"id":"mxkmyk4fsdrfu","nom":"LWAMBA Gauthier","promo":"","naissance":"2000-04-19","parrain":"P. POZZI Angelo"},{"id":"mxkmyk4f2ls9i","nom":"NGOY Fulbert","promo":"","naissance":"2000-04-20","parrain":"BESINGE Raphael"},{"id":"mxkmyk4ftgzqt","nom":"MURHULA Romain","promo":"","naissance":"2000-05-08","parrain":"IRENGE Joseph"},{"id":"mxkmyk4fbjc8x","nom":"ATOWAYE Raphael","promo":"","naissance":"2000-05-10","parrain":"MALAJI Zéphyrin"},{"id":"mxkmyk4fsbpu7","nom":"ROSTAND Jean","promo":"","naissance":"2000-05-11","parrain":"KABOBO Emmanuel"},{"id":"mxkmyk4fas8yd","nom":"ZABURI Luc","promo":"","naissance":"2000-05-17","parrain":"MFUNDIKO Isaac"},{"id":"mxkmyk4fl793f","nom":"SINDANO Aaron","promo":"","naissance":"2000-05-30","parrain":"NONDA Faustin"},{"id":"mxkmyk4fjgwud","nom":"PEZO Pierre","promo":"","naissance":"2000-06-14","parrain":"P. GAVIOLI Pierrot"},{"id":"mxkmyk4fqqa5w","nom":"Lesley","promo":"","naissance":"2000-06-15","parrain":"NDUITA Gustave"},{"id":"mxkmyk4f2vvfp","nom":"BUSANGU Armel","promo":"","naissance":"2000-06-16","parrain":"BWANGA Michel"},{"id":"mxkmyk4fmrz9f","nom":"MAPENDANO Olivier","promo":"","naissance":"2000-06-18","parrain":"SELEMANI Pierre"},{"id":"mxkmyk4fzlykf","nom":"NDUITA Gustave","promo":"","naissance":"2000-06-24","parrain":"IRENGE Yannick"},{"id":"mxkmyk4f9anz4","nom":"KAKULE Jérémie","promo":"","naissance":"2000-06-25","parrain":"PALUKU David"},{"id":"mxkmyk4f0xkxg","nom":"KAMBALE Daniel","promo":"","naissance":"2000-06-27","parrain":"LUMBALA Angelo"},{"id":"mxkmyk4f1ljmp","nom":"CHAMA Adrien","promo":"","naissance":"2000-06-20","parrain":"D. MBALA Joseph"}],"secteurs":[],"listes":{},"liturgie":{"debut":"2026-12-12","ordre":["mxkmyk4ffpgnz","mxkmyk4fbjc8x","mxkmyk4feijxe","mxkmyk4f7diwj","mxkmyk4fxzbm0","mxkmyk4fktlf1","mxkmyk4f2zkt3","mxkmyk4fll1v5","mxkmyk4f2vvfp","mxiqr6wgg97yp","mxkmyk4f1ljmp","mxkmyk4fh03v1","mxkmyk4fvfxe9","mxkmyk4fcnhp5","mxkmyk4fwnq8t","mxkmyk4fj3cqy","mxkmyk4fmcumg","mxkmyk4fzidly","mxkmyk4ffz7dq","mxkmyk4f9anz4","mxkmyk4f0xkxg","mxkmyk4fqnt0e","mxkmyk4flvvxb","mxkmyk4fig4rp","mxkmyk4fsjth0","mxkmyk4fjkyq3","mxkmyk4fs9t5f","mxkmyk4fve032","mxkmyk4fyf13a","mxkmyk4f6ens3","mxkmyk4fpyh7q","mxkmyk4fqqa5w","mxkmyk4f3q3wu","mxkmyk4fk94wb","mxkmyk4fsbe4u","mxkmyk4fsdrfu","mxkmyk4fza8px","mxkmyk4ftfuyk","mxkmyk4fnyc3k","mxkmyk4fmrz9f","mxkmyk4f0t4g8","mxkmyk4fmzyjq","mxkmyk4f95rfv","mxkmyk4fxph71","mxkmyk4fy3e5i","mxkmyk4fzk4ia","mxkmyk4ftgzqt","mxkmyk4f4bh43","mxkmyk4fjslf2","mxiqqcg9e1rao","mxkmyk4fzlykf","mxkmyk4f2ls9i","mxkmyk4f69qhn","mxkmyk4fmlgu1","mxkmyk4fjgwud","mxkmyk4fsbpu7","mxkmyk4f36g2h","mxkmyk4fvhue2","mxkmyk4fl793f","mxkmyk4fwla0z","mxkmyk4fd7kgv","mxkmyk4fas8yd"],"remplacements":{},"extras":{}},"soustitre":"Tous salésiens de Don Bosco · Province d'Afrique Centrale","formateurs":[{"id":"mxiqe5psr6b6h","nom":"Père NYUNDA Pascal","statut":"Directeur de la communauté","naissance":"2000-04-18"},{"id":"mxiqfdlcew1ic","nom":"Père MAMBEPA Donatien","statut":"Vicaire","naissance":"2000-02-02"},{"id":"mxiqgmzrgpky9","nom":"Père LUKUSA Davaid","statut":"Économe","naissance":"2000-03-19"},{"id":"mxiqhy2o0udxo","nom":"Père NGOY Polydor","statut":"Secrétaire académique UDBL","naissance":"2000-08-30"},{"id":"mxiqk4gwujted","nom":"Père PALUKU Prosper","statut":"Professeur UDBL, Liturgiste","naissance":"2000-05-08"},{"id":"mxiqlhqw5c2s1","nom":"Père Banza Yves","statut":"Administrateur du budget UDBL","naissance":"2000-04-02"},{"id":"mxiqmmvk7t94y","nom":"Père POZZI Angelo","statut":"Confesseur","naissance":"2000-08-15"},{"id":"mxiqnb08o9fdz","nom":"Père GAVIOLI Piero","statut":"Confesseur","naissance":"2000-09-07"},{"id":"mxiqo5io6w2vh","nom":"Diacre MBALA Joseph","statut":"Formateur","naissance":"2000-03-22"}],"commissions":{},"activites":[],"horaire":{"5":[{"id":"mxis3dp58wh3p","debut":"05:30","fin":"","texte":"levée"}]},"infos":[],"site":"https://rostand2002.github.io/Kansebula-/","absences":{},"taches":[{"nom":"Laudes","n":1},{"nom":"Milieu du jour","n":1},{"nom":"Vêpres","n":1},{"nom":"Acolyte","n":1},{"nom":"Lecteur","n":1},{"nom":"Lecture brève","n":1},{"nom":"Lecture au réfectoire","n":1},{"nom":"Chants","n":1}],"photosSite":true,"chefs":{},"bureaux":{},"medias":{"album":[],"journal":[],"news":[]}};</script>
 <script>
 /* copie de la page telle qu'elle est écrite, pour fabriquer le site */
 const SOURCE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
@@ -477,6 +520,161 @@ $('fichierPhoto').onchange=e=>{
   img.onerror=()=>message("Cette image ne peut pas être lue.");
   img.src=url; e.target.value='';
 };
+
+/* Album photo, Journal philosophique, Kansas News : photos et PDF (stockés dans IndexedDB) */
+const RUBRIQUES=[['album','Album photo',true],['journal','Journal philosophique',false],['news','Kansas News',false]];
+const BD=(()=>{
+  let base;
+  const ouvrir=()=>base||(base=new Promise((ok,ko)=>{
+    if(!window.indexedDB)return ko(new Error('indexedDB'));
+    const r=indexedDB.open('kansebula_medias',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});
+    r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);
+  }));
+  const tx=(mode,f)=>ouvrir().then(db=>new Promise((ok,ko)=>{
+    const t=db.transaction('f',mode),r=f(t.objectStore('f'));
+    t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>ko(t.error);
+  }));
+  return {put:(id,blob)=>tx('readwrite',s=>s.put({id,blob})),get:id=>tx('readonly',s=>s.get(id)),del:id=>tx('readwrite',s=>s.delete(id))};
+})();
+let urlsMedia=[];
+const lienMedia=m=>(data.site||'').replace(/\/?$/,'/')+m.fichier;
+async function sourceMedia(m,suivre=true){
+  if(PUBLIE)return m.fichier;
+  try{const rec=await BD.get(m.id);if(rec&&rec.blob){const u=URL.createObjectURL(rec.blob);if(suivre)urlsMedia.push(u);return u;}}catch(e){}
+  return m.publie&&data.site?lienMedia(m):'';
+}
+const triMedias=cle=>[...data.medias[cle]].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id.localeCompare(a.id));
+const moisMedia=d=>{const t=versDate(d.slice(0,7)+'-01').toLocaleDateString('fr-FR',{month:'long',year:'numeric'});return t[0].toUpperCase()+t.slice(1);};
+const tailleTexte=o=>o>=1048576?(o/1048576).toFixed(1).replace('.',',')+' Mo':Math.max(1,Math.round(o/1024))+' Ko';
+function reduireImage(f,max=1400,q=.8){
+  return new Promise((ok,ko)=>{
+    const url=URL.createObjectURL(f), img=new Image();
+    img.onload=()=>{
+      const r=Math.min(1,max/Math.max(img.width,img.height));
+      const c=el('canvas',{width:Math.max(1,Math.round(img.width*r)),height:Math.max(1,Math.round(img.height*r))}), x=c.getContext('2d');
+      x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      c.toBlob(b=>b?ok(b):ko(new Error('image')),'image/jpeg',q);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);ko(new Error('image'));};
+    img.src=url;
+  });
+}
+async function ajouterMedias(cle,fichiers,statut){
+  const photosSeules=RUBRIQUES.find(r=>r[0]===cle)[2];
+  let ok=0;const refus=[];
+  for(let i=0;i<fichiers.length;i++){
+    const f=fichiers[i];statut.textContent='Ajout '+(i+1)+' / '+fichiers.length+'…';
+    try{
+      const pdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name), image=(f.type||'').startsWith('image/');
+      if(!pdf&&!image)throw new Error('ni photo ni PDF');
+      if(pdf&&photosSeules)throw new Error('les PDF vont dans une autre rubrique');
+      if(pdf&&f.size>20*1048576)throw new Error('PDF de plus de 20 Mo');
+      const id=uid(), blob=pdf?f:await reduireImage(f);
+      try{await BD.put(id,blob);}catch(e){throw new Error("ce navigateur ne peut pas stocker les fichiers (fenêtre privée ou mémoire pleine)");}
+      data.medias[cle].push({id,type:pdf?'pdf':'photo',titre:pdf?f.name.replace(/\.pdf$/i,''):'',date:iso(new Date(f.lastModified||Date.now())),fichier:'media/'+id+(pdf?'.pdf':'.jpg'),taille:blob.size,publie:false});
+      if(!enregistrer()){data.medias[cle].pop();await BD.del(id).catch(()=>{});throw new Error('mémoire pleine');}
+      ok++;
+    }catch(e){refus.push(f.name+' : '+(e.message==='image'?'image illisible':e.message));}
+  }
+  statut.textContent='';afficherMedias();
+  if(refus.length)alert('Non ajouté :\n'+refus.join('\n'));
+  if(ok)message(ok+(ok>1?' fichiers ajoutés.':' fichier ajouté.')+' Touchez « Publier maintenant » (Réglages) pour les mettre sur le site.');
+}
+function modifierMedia(m){
+  const t=prompt('Légende ou titre',m.titre||'');if(t===null)return;
+  const d=prompt('Date (année-mois-jour, par exemple 2026-12-13)',m.date||'');if(d===null)return;
+  if(d&&iso(versDate(d))!==d)return message('Date non valide : écrivez par exemple 2026-12-13.');
+  m.titre=t.trim().slice(0,120);if(d)m.date=d;
+  enregistrer();afficherMedias();if(!$('galerie').hidden)montrerGalerie();
+}
+async function supprimerMedia(cle,m){
+  if(!confirm('Supprimer « '+(m.titre||(m.type==='pdf'?'ce PDF':'cette photo'))+' » ?'))return false;
+  try{await BD.del(m.id);}catch(e){}
+  data.medias[cle]=data.medias[cle].filter(x=>x.id!==m.id);
+  if(m.publie&&!data.mediasASupprimer.includes(m.fichier))data.mediasASupprimer.push(m.fichier);
+  enregistrer();afficherMedias();return true;
+}
+RUBRIQUES.forEach(([cle,titre,photosSeules])=>{
+  const entree=el('input',{type:'file',multiple:true,accept:photosSeules?'image/*':'image/*,application/pdf',hidden:true});
+  const statut=el('p',{className:'vide'});
+  entree.onchange=()=>{const l=[...entree.files];entree.value='';ajouterMedias(cle,l,statut);};
+  $('rub_'+cle).append(
+    el('div',{className:'carte'},el('h2',{textContent:titre}),el('p',{className:'vide',id:'aide_'+cle}),
+      el('div',{className:'edit noprint'},bouton(photosSeules?'＋ Ajouter des photos':'＋ Ajouter des photos ou des PDF','btn',()=>entree.click()),entree,statut)),
+    el('div',{className:'grilleMedia',id:'grille_'+cle}));
+});
+function afficherMedias(){
+  urlsMedia.forEach(u=>URL.revokeObjectURL(u));urlsMedia=[];
+  const io=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target._charger&&e.target._charger();}}),{rootMargin:'400px'}):null;
+  RUBRIQUES.forEach(([cle,titre,photosSeules])=>{
+    if(!$('rub_'+cle).classList.contains('actif'))return;
+    const liste=triMedias(cle), grille=$('grille_'+cle);grille.replaceChildren();
+    const nonPub=PUBLIE?0:liste.filter(m=>!m.publie).length;
+    $('aide_'+cle).textContent=liste.length?(liste.length+(liste.length>1?' éléments':' élément')+' · '+tailleTexte(liste.reduce((a,m)=>a+(m.taille||0),0))+(nonPub?' · '+nonPub+' pas encore sur le site (Réglages, « Publier maintenant »)':'')):'Rien pour le moment.';
+    if(PUBLIE&&location.protocol==='file:'&&liste.length)$('aide_'+cle).textContent+=' · Les photos et PDF s\'affichent seulement quand le site est ouvert en ligne.';
+    let mois=null;
+    liste.forEach(m=>{
+      const mm=(m.date||'').slice(0,7);
+      if(mm!==mois){mois=mm;grille.append(el('h3',{className:'moisMedia',textContent:mm?moisMedia(m.date):'Sans date'}));}
+      const vignette=m.type==='pdf'?el('div',{className:'vignette pdf'},el('span',{textContent:'PDF'})):el('img',{className:'vignette',alt:m.titre||'Photo',decoding:'async'});
+      const clic=el('button',{type:'button',className:'clic'},vignette);
+      clic.onclick=()=>m.type==='pdf'?ouvrirPdf(m):ouvrirGalerie(cle,m.id);
+      const tuile=el('div',{className:'tuile'},clic,
+        el('div',{className:'legende'},m.titre||(m.type==='pdf'?'PDF sans titre':''),el('small',{textContent:m.date?longue(m.date):''})),
+        el('div',{className:'outils edit noprint'},bouton('✎','',()=>modifierMedia(m)),bouton('✕','',()=>supprimerMedia(cle,m))));
+      grille.append(tuile);
+      if(m.type!=='pdf'){tuile._charger=()=>sourceMedia(m).then(u=>{if(u)vignette.src=u;});if(io)io.observe(tuile);else tuile._charger();}
+    });
+  });
+}
+async function ouvrirPdf(m){
+  const u=await sourceMedia(m,false);
+  if(!u)return message('Ce fichier n\'est pas sur cet appareil : publiez le site ou rajoutez-le.');
+  window.open(u,'_blank');
+}
+/* Visionneuse des photos */
+const galerie={cle:'',ids:[],i:0,url:'',n:0};
+function ouvrirGalerie(cle,id){
+  galerie.cle=cle;galerie.ids=triMedias(cle).filter(m=>m.type==='photo').map(m=>m.id);
+  galerie.i=Math.max(0,galerie.ids.indexOf(id));$('galerie').hidden=false;montrerGalerie();
+}
+function fermerGalerie(){
+  $('galerie').hidden=true;$('galImg').removeAttribute('src');
+  if(galerie.url.startsWith('blob:'))URL.revokeObjectURL(galerie.url);galerie.url='';
+}
+async function montrerGalerie(){
+  const m=data.medias[galerie.cle].find(x=>x.id===galerie.ids[galerie.i]);
+  if(!m)return fermerGalerie();
+  const n=++galerie.n, u=await sourceMedia(m,false);
+  if(n!==galerie.n)return;
+  if(galerie.url.startsWith('blob:'))URL.revokeObjectURL(galerie.url);
+  galerie.url=u;
+  if(u)$('galImg').src=u;else $('galImg').removeAttribute('src');
+  $('galImg').alt=m.titre||'Photo';
+  $('galCompteur').textContent=(galerie.i+1)+' / '+galerie.ids.length;
+  $('galLegende').textContent=[m.titre,m.date?longue(m.date):''].filter(Boolean).join(' · ');
+  $('galTelecharger').href=u||'#';
+  $('galTelecharger').download=((m.titre||'photo_'+(m.date||'')).replace(/[^\p{L}\p{N} _-]+/gu,'').trim()||'photo')+'.jpg';
+  $('galPrec').disabled=galerie.i===0;$('galSuiv').disabled=galerie.i>=galerie.ids.length-1;
+}
+const galAller=pas=>{const j=galerie.i+pas;if(j<0||j>=galerie.ids.length)return;galerie.i=j;montrerGalerie();};
+$('galPrec').onclick=()=>galAller(-1);$('galSuiv').onclick=()=>galAller(1);$('galFermer').onclick=fermerGalerie;
+$('galModifier').onclick=()=>{const m=data.medias[galerie.cle].find(x=>x.id===galerie.ids[galerie.i]);if(m)modifierMedia(m);};
+$('galSupprimer').onclick=async()=>{
+  const m=data.medias[galerie.cle].find(x=>x.id===galerie.ids[galerie.i]);
+  if(!m||!(await supprimerMedia(galerie.cle,m)))return;
+  galerie.ids.splice(galerie.i,1);
+  if(!galerie.ids.length)return fermerGalerie();
+  galerie.i=Math.min(galerie.i,galerie.ids.length-1);montrerGalerie();
+};
+let departX=null;
+$('galerie').addEventListener('touchstart',e=>{departX=e.touches[0].clientX;},{passive:true});
+$('galerie').addEventListener('touchend',e=>{if(departX===null)return;const dx=e.changedTouches[0].clientX-departX;departX=null;if(Math.abs(dx)>60)galAller(dx<0?1:-1);});
+document.addEventListener('keydown',e=>{
+  if($('galerie').hidden)return;
+  if(e.key==='Escape')fermerGalerie();else if(e.key==='ArrowRight')galAller(1);else if(e.key==='ArrowLeft')galAller(-1);
+});
 
 /* Photos des personnes */
 const initiales=n=>n.replace(/^(P\.|D\.|Père|Frère|Fr\.)\s+/i,'').split(/\s+/).filter(Boolean).slice(0,2).map(m=>m[0].toUpperCase()).join('');
@@ -580,23 +778,48 @@ $('formSecteur').onsubmit=e=>{
   if(data.secteurs.some(s=>s.nom.toLowerCase()===nom.toLowerCase()))return message('Ce secteur existe déjà.');
   data.secteurs.push({id:uid(),nom});$('formSecteur').reset();enregistrer();afficherTravail();
 };
+const chefDe=(sec,date=jour)=>((data.chefs[date]||{})[sec.id])||'';
+function nommerChef(sec,id){
+  const c=(data.chefs[jour]??={});
+  if(c[sec.id]===id)delete c[sec.id];else c[sec.id]=id;
+  enregistrer();afficherTravail();
+}
 function afficherTravail(){
   $('dateTravail').value=jour;$('jourTexte').textContent=longue(jour);afficherAbsents();
   const liste=listeDuJour(), pris=new Set(Object.values(liste).flat()), zone=$('listeSecteurs');
   zone.replaceChildren();
   if(!data.secteurs.length)zone.append(el('p',{className:'vide',textContent:'Commencez par ajouter vos secteurs.'}));
+  else zone.append(el('p',{className:'vide noprint edit',textContent:"Seuls les confrères en formation font le travail manuel (les formateurs ne sont pas proposés). Un confrère placé dans un secteur disparaît de la liste des autres secteurs. Touchez ☆ à côté d'un nom pour le nommer chef du secteur : son nom est alors en gras."}));
   data.secteurs.forEach(s=>{
-    const ids=liste[s.id]||[], membres=data.confreres.filter(c=>ids.includes(c.id)).sort(tri);
+    const ids=liste[s.id]||[], chef=chefDe(s);
+    const membres=data.confreres.filter(c=>ids.includes(c.id)).sort((a,b)=>(b.id===chef)-(a.id===chef)||tri(a,b));
     const puces=el('div');
-    membres.forEach(c=>puces.append(el('span',{className:'puce'+(estAbsent(c.id)?' absent':'')},c.nom+(estAbsent(c.id)?' (absent)':''),bouton('✕','noprint',()=>{data.listes[jour][s.id]=ids.filter(i=>i!==c.id);enregistrer();afficherTravail();}))));
+    membres.forEach(c=>{
+      const estChef=c.id===chef, abs=estAbsent(c.id);
+      const etoile=bouton(estChef?'★':'☆','etoile noprint',()=>nommerChef(s,c.id));
+      etoile.title=estChef?'Retirer comme chef de secteur':'Nommer chef de secteur';
+      puces.append(el('span',{className:'puce'+(abs?' absent':'')+(estChef?' chef':'')},
+        el(estChef?'strong':'span',{textContent:c.nom+(estChef?' · chef de secteur':'')+(abs?' (absent)':'')}),
+        etoile,
+        bouton('✕','noprint',()=>{data.listes[jour][s.id]=ids.filter(i=>i!==c.id);if(estChef&&data.chefs[jour])delete data.chefs[jour][s.id];enregistrer();afficherTravail();})));
+    });
     if(!membres.length)puces.append(el('p',{className:'vide',textContent:'Personne pour le moment.'}));
     const choix=el('select',{className:'noprint'},el('option',{value:'',textContent:'+ Ajouter un confrère'}));
     data.confreres.filter(c=>!pris.has(c.id)).sort(tri).forEach(c=>choix.append(el('option',{value:c.id,textContent:estAbsent(c.id)?c.nom+' : ABSENT, ne peut pas être ajouté':c.nom,disabled:estAbsent(c.id)})));
-    choix.onchange=()=>{if(!choix.value)return;if(estAbsent(choix.value)){const x=confrere(choix.value);message((x?x.nom:'Ce confrère')+' est signalé absent ce jour : il ne peut pas être ajouté.');choix.value='';return;}data.listes[jour]??={};(data.listes[jour][s.id]??=[]).push(choix.value);enregistrer();afficherTravail();};
+    choix.onchange=()=>{
+      if(!choix.value)return;
+      const x=confrere(choix.value);
+      if(estAbsent(choix.value)){message((x?x.nom:'Ce confrère')+' est signalé absent ce jour : il ne peut pas être ajouté.');choix.value='';return;}
+      if(Object.values(listeDuJour()).flat().includes(choix.value)){message((x?x.nom:'Ce confrère')+' est déjà placé dans un secteur ce jour.');choix.value='';return;}
+      data.listes[jour]??={};(data.listes[jour][s.id]??=[]).push(choix.value);enregistrer();afficherTravail();
+    };
     const actions=el('div',{className:'rang noprint'},
       bouton('Renommer','btn clair petit',()=>{const n=(prompt('Nouveau nom du secteur',s.nom)||'').trim();if(n){s.nom=n;enregistrer();afficherTravail();}}),
-      bouton('Supprimer le secteur','btn danger petit',()=>{if(!confirm('Supprimer le secteur « '+s.nom+' » de toutes les listes ?'))return;data.secteurs=data.secteurs.filter(x=>x.id!==s.id);Object.values(data.listes).forEach(l=>delete l[s.id]);enregistrer();afficherTravail();}));
-    zone.append(el('div',{className:'carte'},el('h2',{textContent:s.nom+' ('+membres.length+')'}),puces,choix,actions));
+      bouton('Supprimer le secteur','btn danger petit',()=>{if(!confirm('Supprimer le secteur « '+s.nom+' » de toutes les listes ?'))return;data.secteurs=data.secteurs.filter(x=>x.id!==s.id);Object.values(data.listes).forEach(l=>delete l[s.id]);Object.values(data.chefs).forEach(l=>delete l[s.id]);enregistrer();afficherTravail();}));
+    const chefC=chef?confrere(chef):null;
+    zone.append(el('div',{className:'carte'},el('h2',{textContent:s.nom+' ('+membres.length+')'}),
+      ...(chefC?[el('p',{className:'chefligne'},'Chef de secteur : ',el('strong',{textContent:chefC.nom}))]:[]),
+      puces,choix,actions));
   });
 }
 $('dateTravail').onchange=e=>{
@@ -612,13 +835,13 @@ $('reprendre').onclick=()=>{
   const d=Object.keys(data.listes).filter(k=>k<jour&&Object.values(data.listes[k]).some(a=>a.length)).sort().pop();
   if(!d)return message('Aucune liste précédente.');
   if(Object.values(listeDuJour()).some(a=>a.length)&&!confirm('Remplacer la liste de ce jour ?'))return;
-  data.listes[jour]=JSON.parse(JSON.stringify(data.listes[d]));enregistrer();afficherTravail();message('Liste du '+longue(d)+' reprise.');
+  data.listes[jour]=JSON.parse(JSON.stringify(data.listes[d]));data.chefs[jour]=JSON.parse(JSON.stringify(data.chefs[d]||{}));enregistrer();afficherTravail();message('Liste du '+longue(d)+' reprise.');
 };
 function texteListe(){
   let t='*'+data.titre.trim()+'*\nTravail manuel du '+longue(jour)+'\n';
   data.secteurs.forEach(s=>{
-    const m=data.confreres.filter(c=>(listeDuJour()[s.id]||[]).includes(c.id)).sort(tri);
-    t+='\n*'+s.nom+'*\n'+(m.length?m.map(c=>'- '+c.nom+(estAbsent(c.id)?' (absent)':'')).join('\n'):'- (personne)')+'\n';
+    const chef=chefDe(s), m=data.confreres.filter(c=>(listeDuJour()[s.id]||[]).includes(c.id)).sort((a,b)=>(b.id===chef)-(a.id===chef)||tri(a,b));
+    t+='\n*'+s.nom+'*\n'+(m.length?m.map(c=>(c.id===chef?'- *'+c.nom+'* (chef de secteur)':'- '+c.nom)+(estAbsent(c.id)?' (absent)':'')).join('\n'):'- (personne)')+'\n';
   });
   if(tousLesAbsents().length)t+='\n*Absents*\n'+tousLesAbsents().map(p=>'- '+p.nom).join('\n')+'\n';
   return t;
@@ -645,6 +868,13 @@ function preparerTaches(){
   }
 }
 preparerTaches();
+/* Nouveautés : chefs de secteur, bureaux des commissions, rubriques photos/PDF */
+function preparerNouveautes(){
+  data.chefs=data.chefs||{};data.bureaux=data.bureaux||{};
+  data.medias=data.medias||{};['album','journal','news'].forEach(k=>data.medias[k]=data.medias[k]||[]);
+  data.mediasASupprimer=data.mediasASupprimer||[];
+}
+preparerNouveautes();
 /* Une « place » = une personne pour une tâche. Une tâche à 2 personnes a 2 places. */
 function emplacements(){
   const s=[];
@@ -807,7 +1037,7 @@ function tachesDe(id,date,tout){
   }
   if(estJourTravail(versDate(date))&&!estAbsent(id,date)){
     const l=data.listes[date]||{};
-    data.secteurs.forEach(s=>{if((l[s.id]||[]).includes(id))t.push({genre:'Travail manuel',detail:'secteur '+s.nom,quand:'le '+longue(date)});});
+    data.secteurs.forEach(s=>{if((l[s.id]||[]).includes(id))t.push({genre:'Travail manuel',detail:'secteur '+s.nom+(((data.chefs[date]||{})[s.id])===id?' (vous êtes le chef de ce secteur)':''),quand:'le '+longue(date)});});
   }
   return t;
 }
@@ -866,18 +1096,41 @@ const COMMISSIONS=[['sport','Commission Sport et Travail'],['famille','Commissio
 /* ordre : formateurs, puis Bac 3, Bac 2, Bac 1 */
 const tousLesConfreres=()=>[...data.formateurs.map(f=>({...f,mention:f.statut})),...parPromotion().flatMap(([p,l])=>l.map(c=>({...c,mention:PROMOS.includes(p)?p:''})))];
 const membresDe=cle=>tousLesConfreres().filter(c=>(data.commissions[cle]||[]).includes(c.id));
+const bureauDe=cle=>data.bureaux[cle]||{};
+const fonctionDe=(cle,c)=>{const b=bureauDe(cle);return c.id===b.president?'Président':c.id===b.secretaire?'Secrétaire':'';};
+function membresOrdonnes(cle){const b=bureauDe(cle),r=c=>c.id===b.president?0:c.id===b.secretaire?1:2;return membresDe(cle).sort((x,y)=>r(x)-r(y));}
 function afficherCommissions(){
   const zone=$('listeCommissions');zone.replaceChildren();
   const tous=tousLesConfreres(), pris=new Set(Object.values(data.commissions).flat()), libres=tous.filter(c=>!pris.has(c.id));
   zone.append(el('p',{className:'vide noprint',textContent:libres.length?'Confrères sans commission : '+libres.length:(tous.length?'Tous les confrères ont une commission.':'Ajoutez d\'abord les confrères.')}));
   COMMISSIONS.forEach(([cle,nom])=>{
-    const membres=membresDe(cle), puces=el('div');
-    membres.forEach(c=>puces.append(el('span',{className:'puce'},c.nom+(c.mention?' · '+c.mention:''),bouton('✕','noprint',()=>{data.commissions[cle]=data.commissions[cle].filter(i=>i!==c.id);enregistrer();afficherCommissions();}))));
+    const bur=bureauDe(cle), membres=membresOrdonnes(cle), puces=el('div');
+    membres.forEach(c=>{
+      const f=fonctionDe(cle,c);
+      puces.append(el('span',{className:'puce'+(f?' chef':'')},
+        el(f?'strong':'span',{textContent:c.nom+(f?' · '+f:'')+(c.mention?' · '+c.mention:'')}),
+        bouton('✕','noprint',()=>{
+          data.commissions[cle]=data.commissions[cle].filter(i=>i!==c.id);
+          const b=data.bureaux[cle];if(b){if(b.president===c.id)delete b.president;if(b.secretaire===c.id)delete b.secretaire;}
+          enregistrer();afficherCommissions();})));
+    });
     if(!membres.length)puces.append(el('p',{className:'vide',textContent:'Personne pour le moment.'}));
+    const nomMembre=id=>{const c=membres.find(x=>x.id===id);return c?c.nom:'à désigner';};
+    const bureau=el('div',{className:'bureau'},
+      el('p',{},'Président : ',el('strong',{textContent:nomMembre(bur.president)})),
+      el('p',{},'Secrétaire : ',el('strong',{textContent:nomMembre(bur.secretaire)})));
+    const choixRole=(champ,autre,libelle)=>{
+      const sel=el('select',{className:'noprint',title:libelle},el('option',{value:'',textContent:libelle+' : à désigner'}));
+      membres.filter(c=>c.id!==bur[autre]).forEach(c=>sel.append(el('option',{value:c.id,textContent:c.nom})));
+      sel.value=bur[champ]||'';
+      sel.onchange=()=>{const b=(data.bureaux[cle]??={});if(sel.value)b[champ]=sel.value;else delete b[champ];enregistrer();afficherCommissions();};
+      return sel;
+    };
     const choix=el('select',{className:'noprint'},el('option',{value:'',textContent:'+ Ajouter un confrère'}));
     libres.forEach(c=>choix.append(el('option',{value:c.id,textContent:c.nom+(c.mention?' · '+c.mention:'')})));
     choix.onchange=()=>{if(!choix.value)return;(data.commissions[cle]??=[]).push(choix.value);enregistrer();afficherCommissions();};
-    zone.append(el('div',{className:'carte'},el('h2',{textContent:nom+' ('+membres.length+')'}),puces,choix));
+    zone.append(el('div',{className:'carte'},el('h2',{textContent:nom+' ('+membres.length+')'}),bureau,puces,
+      ...(membres.length?[choixRole('president','secretaire','Président'),choixRole('secretaire','president','Secrétaire')]:[]),choix));
   });
 }
 
@@ -992,14 +1245,14 @@ function dessinerImages(rubrique,sous,sections){
         avancer(HE);
       }
     };
-    const rows=sec.rows.map(r=>({r,ls:(Array.isArray(r)?r:r.c).map((t,k)=>couper(t,(cols[k].b?'bold ':'')+'29px '+POLICE,largeurs[k]-2*PADX))}));
+    const rows=sec.rows.map(r=>{const cel=(Array.isArray(r)?r:r.c).map(v=>(v&&typeof v==='object')?v:{t:v});return {r,gras:cel.map((v,k)=>!!(cols[k].b||v.b)),ls:cel.map((v,k)=>couper(v.t,((cols[k].b||v.b)?'bold ':'')+'29px '+POLICE,largeurs[k]-2*PADX))};});
     const hauteur=ls=>Math.max(...ls.map(l=>l.length))*LH+2*PADY;
     const hEntete=(sec.titre?HT+6:0)+(avecEntete?HE:0);
     const totalSec=hEntete+rows.reduce((a,o)=>a+hauteur(o.ls),0);
     const place=HMAX-PIED-depart;
     if(y>depart&&(totalSec<=place?y+totalSec>HMAX-PIED:y+hEntete+(rows[0]?hauteur(rows[0].ls):0)>HMAX-PIED))nouvelle();
     tete(false);
-    rows.forEach(({r,ls},i)=>{
+    rows.forEach(({r,ls,gras},i)=>{
       const h=hauteur(ls);
       if(y+h>HMAX-PIED){nouvelle();tete(true);}
       const rouge=!Array.isArray(r)&&r.rouge;
@@ -1010,7 +1263,7 @@ function dessinerImages(rubrique,sous,sections){
           x.moveTo(M,yy+h);x.lineTo(M+W,yy+h);x.moveTo(M,yy);x.lineTo(M,yy+h);x.moveTo(M+W,yy);x.lineTo(M+W,yy+h);
           pos.slice(1).forEach(px=>{x.moveTo(px,yy);x.lineTo(px,yy+h);});x.stroke();
         }
-        ls.forEach((lg,k)=>{x.fillStyle=rouge?'#a8322d':'#1d2430';x.font=(cols[k].b?'bold ':'')+'29px '+POLICE;lg.forEach((t,j)=>x.fillText(t,pos[k]+PADX,yy+PADY+28+j*LH));});
+        ls.forEach((lg,k)=>{x.fillStyle=rouge?'#a8322d':'#1d2430';x.font=(gras[k]?'bold ':'')+'29px '+POLICE;lg.forEach((t,j)=>x.fillText(t,pos[k]+PADX,yy+PADY+28+j*LH));});
       });
       avancer(h);
     });
@@ -1064,10 +1317,10 @@ $('imgTravail').onclick=()=>{
   const absents=tousLesAbsents();
   montrerImages('Travail manuel',[
     ...data.secteurs.map(s=>{
-      const m=data.confreres.filter(c=>(listeDuJour()[s.id]||[]).includes(c.id)).sort(tri);
-      return {titre:s.nom,compte:m.length,cols:[{t:'N°',w:.1},{t:'Confrère',w:.6,b:true},{t:'Présence',w:.3}],rows:m.map((c,i)=>({c:[String(i+1),c.nom,estAbsent(c.id)?'Absent':'Présent'],rouge:estAbsent(c.id)}))};
+      const chef=chefDe(s), m=data.confreres.filter(c=>(listeDuJour()[s.id]||[]).includes(c.id)).sort((a,b)=>(b.id===chef)-(a.id===chef)||tri(a,b));
+      return {titre:s.nom,compte:m.length,cols:[{t:'N°',w:.1},{t:'Confrère',w:.6},{t:'Présence',w:.3}],rows:m.map((c,i)=>({c:[String(i+1),c.id===chef?{t:c.nom+' (chef de secteur)',b:true}:c.nom,estAbsent(c.id)?'Absent':'Présent'],rouge:estAbsent(c.id)}))};
     }),
-    {titre:'Absents ce jour',compte:absents.length,cols:[{t:'N°',w:.1},{t:'Confrère',w:.9,b:true}],rows:absents.map((p,i)=>({c:[String(i+1),p.nom],rouge:true}))}
+    {titre:'Absents ce jour',compte:absents.length,cols:[{t:'N°',w:.1},{t:'Confrère',w:.9}],rows:absents.map((p,i)=>({c:[String(i+1),p.nom],rouge:true}))}
   ].filter(s=>s.rows.length),'travail_'+jour,longue(jour));
 };
 const sectionGroupe=(p,titre)=>({titre,cols:[{t:'Service',w:.42,b:true},{t:'Confrère',w:.58}],rows:lignesPeriode(p).map(l=>[l.nom,nomDe(l.c)])});
@@ -1077,8 +1330,8 @@ $('imgCycle').onclick=()=>{
   montrerImages('Animation liturgique : le cycle',Array.from({length:n},(_,i)=>{const d=plus(data.liturgie.debut,2*(premier+i));return sectionGroupe(premier+i,'Groupe '+(i+1)+' : '+periodeTexte(d,plus(d,1)));}),'liturgie_cycle');
 };
 $('imgCommissions').onclick=()=>montrerImages('Les commissions',COMMISSIONS.map(([cle,nom])=>{
-  const m=membresDe(cle);
-  return {titre:nom,compte:m.length+' membres',cols:[{t:'N°',w:.09},{t:'Nom',w:.5,b:true},{t:'Promotion / statut',w:.41}],rows:m.map((c,i)=>[String(i+1),c.nom,c.mention||''])};
+  const m=membresOrdonnes(cle);
+  return {titre:nom,compte:m.length+' membres',cols:[{t:'N°',w:.09},{t:'Nom',w:.5},{t:'Fonction / promotion',w:.41}],rows:m.map((c,i)=>{const f=fonctionDe(cle,c);return [String(i+1),f?{t:c.nom,b:true}:c.nom,[f,c.mention].filter(Boolean).join(' · ')];})};
 }).filter(s=>s.rows.length),'commissions');
 $('imgAgenda').onclick=()=>montrerImages('Agenda du mois',[{titre:'',cols:[{t:'Date',w:.26,b:true},{t:'Activités',w:.74}],rows:agendaDuMois().map(j=>[jourLong(j.date),j.items.map(i=>i.texte).join('\n')])}],'agenda_'+$('mois').value,nomMois());
 $('imgRappels').onclick=()=>{
@@ -1090,14 +1343,14 @@ $('imgRappels').onclick=()=>{
 
 /* Absents */
 const estAbsent=(id,date=jour)=>(data.absences[date]||[]).includes(id);
-const tousLesAbsents=()=>[...data.formateurs,...data.confreres].filter(p=>estAbsent(p.id)).sort(tri);
+const tousLesAbsents=()=>data.confreres.filter(p=>estAbsent(p.id)).sort(tri);
 function afficherAbsents(){
   const zone=$('listeAbsents'),choix=$('choixAbsent');zone.replaceChildren();
   const abs=tousLesAbsents();
   abs.forEach(p=>zone.append(el('span',{className:'puce absent'},p.nom,bouton('✕','noprint',()=>{data.absences[jour]=data.absences[jour].filter(i=>i!==p.id);enregistrer();afficherTravail();}))));
   if(!abs.length)zone.append(el('p',{className:'vide',textContent:'Aucun absent signalé.'}));
   choix.replaceChildren(el('option',{value:'',textContent:'+ Marquer un absent'}));
-  [...data.formateurs,...data.confreres].filter(p=>!estAbsent(p.id)).sort(tri).forEach(p=>choix.append(el('option',{value:p.id,textContent:p.nom})));
+  data.confreres.filter(p=>!estAbsent(p.id)).sort(tri).forEach(p=>choix.append(el('option',{value:p.id,textContent:p.nom})));
 }
 $('choixAbsent').onchange=e=>{
   if(!e.target.value)return;
@@ -1337,6 +1590,40 @@ async function diagnostic404(user,repo){
   const noms=l.ok?(await l.json()).map(x=>x.name):[];
   return "Aucun dépôt PUBLIC nommé « "+repo+" » chez "+user+"."+(noms.length?" Vos dépôts publics : "+noms.join(', ')+".":" Vous n'avez aucun dépôt public.")+" Si votre dépôt existe, il est peut-être Privé : dans le dépôt, Settings, tout en bas « Change visibility », choisissez Public.";
 }
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const blobEnBase64=b=>new Promise((ok,ko)=>{const f=new FileReader();f.onload=()=>ok(String(f.result).split(',')[1]);f.onerror=()=>ko(f.error);f.readAsDataURL(b);});
+async function envoyerMedias(chemin,branche,etat){
+  const attendre=()=>new Error('GitHub demande de patienter : touchez « Publier maintenant » de nouveau dans quelques minutes. Les fichiers déjà envoyés ne seront pas renvoyés.');
+  for(const f of [...data.mediasASupprimer]){
+    const r=await apiGithub(chemin+'/contents/'+f+'?ref='+encodeURIComponent(branche));
+    if(r.ok){
+      const {sha}=await r.json();
+      const d=await apiGithub(chemin+'/contents/'+f,{method:'DELETE',body:JSON.stringify({message:'Suppression',sha,branch:branche})});
+      if(d.status===403||d.status===429)throw attendre();
+      if(!d.ok&&d.status!==404)continue;
+    }else if(r.status!==404)continue;
+    data.mediasASupprimer=data.mediasASupprimer.filter(x=>x!==f);enregistrer();
+  }
+  const liste=RUBRIQUES.flatMap(([k])=>data.medias[k]).filter(m=>!m.publie);
+  let manquants=0;
+  for(let n=0;n<liste.length;n++){
+    const m=liste[n];etat('Envoi des photos et PDF : '+(n+1)+' / '+liste.length+'…');
+    const rec=await BD.get(m.id).catch(()=>null);
+    if(!rec||!rec.blob){manquants++;continue;}
+    const corps={message:'Ajout '+m.fichier,content:await blobEnBase64(rec.blob),branch:branche};
+    const url=chemin+'/contents/'+m.fichier;
+    let r=await apiGithub(url,{method:'PUT',body:JSON.stringify(corps)});
+    if(r.status===422||r.status===409){
+      const g=await apiGithub(url+'?ref='+encodeURIComponent(branche));
+      if(g.ok){corps.sha=(await g.json()).sha;r=await apiGithub(url,{method:'PUT',body:JSON.stringify(corps)});}
+    }
+    if(r.status===403||r.status===429)throw attendre();
+    if(!r.ok)throw new Error('Envoi de « '+(m.titre||m.fichier)+' » refusé (erreur '+r.status+').');
+    m.publie=true;enregistrer();
+    if(n<liste.length-1)await pause(800);
+  }
+  return manquants;
+}
 $('publier').onclick=async()=>{
   lireGithub();
   const {user,repo,token}=gh();
@@ -1351,6 +1638,7 @@ $('publier').onclick=async()=>{
     const info=await r.json();
     if(info.permissions&&!info.permissions.push)throw new Error("Ce jeton n'a pas le droit d'écrire dans ce dépôt.");
     const branche=info.default_branch||'main';
+    const manquants=await envoyerMedias(chemin,branche,t=>{$('etatPublication').textContent=t;});
     r=await apiGithub(chemin+'/contents/index.html?ref='+encodeURIComponent(branche));
     const sha=r.ok?(await r.json()).sha:undefined;
     data.site=data.site||'';
@@ -1366,7 +1654,7 @@ $('publier').onclick=async()=>{
     const adresse='https://'+user.toLowerCase()+'.github.io/'+(repo.toLowerCase()===user.toLowerCase()+'.github.io'?'':repo+'/');
     data.site=adresse;$('adresseSite').value=adresse;data.github.dernier=new Date().toISOString();
     enregistrer();afficherInfos();majGithub();
-    $('etatPublication').textContent+=' Adresse du site : '+adresse+(note?'':' (la toute première fois, comptez quelques minutes).')+note;
+    $('etatPublication').textContent+=' Adresse du site : '+adresse+(note?'':' (la toute première fois, comptez quelques minutes).')+note+(manquants?' '+manquants+' fichier(s) ne sont pas sur cet appareil et n\'ont pas été envoyés.':'');
     message('Site publié. Les confrères le verront à jour dans 1 à 10 minutes.');
   }catch(e){
     const msg=e instanceof TypeError?'Pas de connexion internet : réessayez.':e.message;
@@ -1376,9 +1664,9 @@ $('publier').onclick=async()=>{
 majGithub();
 function contenuSite(){
   const public_=c=>{const {tel,photo,...r}=c;if(data.photosSite&&photo)r.photo=photo;if(r.naissance)r.naissance='2000'+r.naissance.slice(4);return r;};
-  const {code,envoyes,groupe,github,...reste}=data;
+  const {code,envoyes,groupe,github,mediasASupprimer,...reste}=data;
   const depuis=plus(iso(new Date()),-7);
-  const pub={...reste,formateurs:data.formateurs.map(public_),confreres:data.confreres.map(public_),listes:Object.fromEntries(Object.entries(data.listes).filter(([d])=>d>=depuis)),absences:Object.fromEntries(Object.entries(data.absences).filter(([d])=>d>=depuis))};
+  const pub={...reste,formateurs:data.formateurs.map(public_),confreres:data.confreres.map(public_),listes:Object.fromEntries(Object.entries(data.listes).filter(([d])=>d>=depuis)),absences:Object.fromEntries(Object.entries(data.absences).filter(([d])=>d>=depuis)),chefs:Object.fromEntries(Object.entries(data.chefs||{}).filter(([d])=>d>=depuis)),medias:Object.fromEntries(Object.entries(data.medias||{}).map(([k,l])=>[k,l.filter(m=>m.publie)]))};
   const bloc='<script id="donnees">window.PUBLIE='+JSON.stringify(pub).replace(/</g,'\\u003c')+';<\/script>';
   return SOURCE.replace(/<script id="donnees">[\s\S]*?<\/script>/,()=>bloc);
 }
@@ -1401,12 +1689,12 @@ $('fichierImport').onchange=e=>{
       const d=JSON.parse(r.result);
       if(!Array.isArray(d.confreres)||!Array.isArray(d.secteurs))throw 0;
       if(!confirm('Remplacer les données actuelles par cette sauvegarde ?'))return;
-      const ancienGh=data.github;data=Object.assign(vierge(),d);if(ancienGh)data.github={...(data.github||{}),...ancienGh};normaliserNaissances();preparerTaches();majGithub();$('groupeLien').value=data.groupe||'';$('photosSite').checked=!!data.photosSite;$('titre').value=data.titre;$('soustitre').value=data.soustitre;finFormateur();finHoraire();$('adresseSite').value=data.site;deverrouille=true;$('debutCycle').value=data.liturgie?data.liturgie.debut:iso(new Date());periode=periodeActuelle();finEdition();enregistrer();afficherPhoto();toutAfficher();message('Sauvegarde restaurée.');
+      const ancienGh=data.github;data=Object.assign(vierge(),d);if(ancienGh)data.github={...(data.github||{}),...ancienGh};normaliserNaissances();preparerTaches();preparerNouveautes();majGithub();$('groupeLien').value=data.groupe||'';$('photosSite').checked=!!data.photosSite;$('titre').value=data.titre;$('soustitre').value=data.soustitre;finFormateur();finHoraire();$('adresseSite').value=data.site;deverrouille=true;$('debutCycle').value=data.liturgie?data.liturgie.debut:iso(new Date());periode=periodeActuelle();finEdition();enregistrer();afficherPhoto();toutAfficher();message('Sauvegarde restaurée.');
     }catch(x){message("Ce fichier n'est pas une sauvegarde valide.");}
   };
   r.readAsText(f);e.target.value='';
 };
 
-function toutAfficher(){afficherFormateurs();afficherConfreres();afficherTravail();afficherLiturgie();afficherCommissions();afficherAgenda();afficherRappels();afficherInfos();afficherHoraire();majMode();majBarre();}
+function toutAfficher(){afficherFormateurs();afficherConfreres();afficherTravail();afficherLiturgie();afficherCommissions();afficherAgenda();afficherRappels();afficherInfos();afficherHoraire();afficherMedias();majMode();majBarre();}
 afficherPhoto();toutAfficher();
 </script></body></html>
